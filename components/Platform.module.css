@@ -1,157 +1,122 @@
-.platform {
-  padding-top: 0;
-}
-
-.trust {
+.layout {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 116px;
-  padding: 36px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: 40px 72px;
 }
 
-.trust li {
+.words ul {
+  margin: 72px 0 40px;
+}
+
+.words li {
+  background: var(--dots-x);
+}
+
+.words li:last-child {
+  background: var(--dots-x), radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.42) 0.8px, transparent 1.15px) 0 100% / 8px 2px repeat-x;
+}
+
+.words li button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+}
+
+.words strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 2rem;
   font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  transition: color 160ms ease;
 }
 
-.grid {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 16px;
+.words :global(.chip) {
+  width: 44px;
+  height: 44px;
+  color: var(--white);
 }
 
-.grid article {
-  position: relative;
-  overflow: hidden;
-  min-height: 340px;
-  padding: 38px 40px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+.words [aria-pressed="true"] strong {
+  color: var(--white);
 }
 
-.grid h3,
-.grid p {
-  position: relative;
-  z-index: 1;
+.words [aria-pressed="true"] :global(.chip) {
+  background: var(--blue);
 }
 
-.grid h3 {
-  font-size: 1.75rem;
+.stack {
+  width: 100%;
+  max-height: 860px;
 }
 
-.grid p {
-  max-width: 330px;
-  margin-top: 10px;
+.tie {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 1.5 6;
 }
 
-.grid img {
-  position: absolute;
-  height: auto;
-  transition: transform 500ms var(--ease-out);
+/* The chosen layer rises a little and takes the light. */
+.layer {
+  opacity: 0.62;
+  transition: transform 420ms var(--ease-out), opacity 260ms ease;
 }
 
-.live {
-  grid-row: span 2;
-  background: radial-gradient(95% 62% at 72% 108%, rgb(255 255 255 / 0.85) 0, rgb(31 82 255 / 0.95) 26%, var(--navy) 58%, rgb(10 26 92 / 0) 100%);
+.layer[data-chosen] {
+  opacity: 1;
+  transform: translateY(-0.7px);
 }
 
-.live h3 {
-  font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+/* The layers above it lift off and turn to glass, so nothing hides it. */
+.layer[data-above] {
+  opacity: 0.16;
+  transform: translateY(-1.5px);
 }
 
-.live img {
-  right: 44px;
-  bottom: 36px;
-  width: 66%;
+.layer > g:first-child path {
+  transition: fill 260ms ease;
 }
 
-.wealth {
-  background: radial-gradient(80% 110% at 104% 108%, var(--blue) 0, var(--navy) 48%, rgb(10 26 92 / 0) 100%);
+.layer[data-chosen] > g:first-child path {
+  fill: var(--blue);
 }
 
-.wealth img {
-  right: 32px;
-  bottom: 30px;
-  width: 48%;
-}
-
-.copy {
-  background: linear-gradient(200deg, rgb(95 132 255 / 0.3), rgb(31 82 255 / 0.08) 70%);
-}
-
-.grid .copy p {
-  max-width: 260px;
-}
-
-.copy img {
-  right: 44px;
-  bottom: -46px;
-  width: 35%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .grid article:hover img {
-    transform: translateY(-8px);
-  }
+.layer[data-chosen] > g:first-child path:nth-child(2) {
+  fill: #163cc4;
 }
 
 @media (max-width: 1000px) {
-  .trust {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin-bottom: 72px;
-  }
-
-  .trust li {
-    justify-content: flex-start;
-  }
-
-  .grid {
-    grid-template-rows: none;
+  .layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .grid article {
-    min-height: 410px;
-    padding: 28px;
+  .words ul {
+    margin-top: 48px;
   }
 
-  .grid .live {
-    min-height: 540px;
+  .words strong {
+    font-size: 1.625rem;
   }
 
-  .live img {
-    right: 28px;
-    width: min(78%, 460px);
-  }
-
-  .wealth img {
-    width: min(68%, 380px);
-  }
-
-  .copy img {
-    width: min(50%, 260px);
-  }
-}
-
-@media (max-width: 560px) {
-  .grid .copy p {
-    max-width: none;
+  .stack {
+    max-height: 560px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid img {
-    transition: none;
-  }
-
-  .grid article:hover img {
+  .layer,
+  .layer[data-above],
+  .layer[data-chosen] {
     transform: none;
   }
 }

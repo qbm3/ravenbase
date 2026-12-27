@@ -1,0 +1,105 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 350px;
+  margin: 0 20px;
+  padding: 20px 20px 24px;
+  background: var(--ink);
+  font-size: 1rem;
+}
+
+.screen > strong,
+.screen > :global(.logo) {
+  margin-bottom: 14px;
+}
+
+.screen strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.screen small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  letter-spacing: -0.015em;
+}
+
+.screen b {
+  font-weight: 400;
+}
+
+.switch {
+  display: flex;
+  margin-bottom: 12px;
+  background: var(--chip);
+  text-align: center;
+}
+
+.switch > * {
+  flex: 1;
+  padding: 9px 4px;
+}
+
+.switch b {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.field,
+.method {
+  padding: 12px 14px;
+  background: var(--panel);
+}
+
+.action {
+  padding: 12px 14px;
+  background: var(--blue);
+  text-align: center;
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.method strong {
+  font-size: 1.0625rem;
+}
+
+.stock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stock em {
+  padding: 5px 12px;
+  background: var(--chip);
+  font-size: 0.9375rem;
+  font-style: normal;
+}
+
+.price {
+  margin-top: 8px;
+  font-size: 2.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
+
+.screen svg:not([width]) {
+  width: 100%;
+  height: 90px;
+  margin: auto 0 4px;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}

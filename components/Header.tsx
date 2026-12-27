@@ -85,72 +85,75 @@ export function Header() {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
         }}
       >
-        <div className={styles.bar} data-open={open !== null}>
-          <div className={`wrap ${styles.row}`}>
-            <a href="#top" className={styles.home} aria-label="Ravenbase home">
-              <Logo size={20} />
+        <div className={styles.bar}>
+          <a href="#top" className={styles.home} aria-label="Ravenbase home">
+            <Logo size={22} />
+          </a>
+
+          <nav aria-label="Main" className={styles.desktop}>
+            {navItems.map((item) =>
+              "href" in item ? (
+                <a key={item.label} href={item.href} className={styles.item} onPointerEnter={(e) => isMouse(e) && panelOpen && later(close)} onClick={close}>
+                  {item.label}
+                  <span className="chip">
+                    <Icon name={item.icon} size={16} />
+                  </span>
+                </a>
+              ) : (
+                <button
+                  key={item.label}
+                  type="button"
+                  className={styles.item}
+                  aria-expanded={open === item.label}
+                  aria-controls={`menu-${item.label}`}
+                  onPointerEnter={(e) => isMouse(e) && (panelOpen ? show(item.label) : later(() => show(item.label)))}
+                  onPointerLeave={(e) => isMouse(e) && !panelOpen && clearTimeout(timer.current)}
+                  onClick={(e) => press(e, item.label)}
+                >
+                  {item.label}
+                  <span className="chip">
+                    <Icon name="plus" size={16} />
+                  </span>
+                </button>
+              ),
+            )}
+          </nav>
+
+          <div className={styles.account}>
+            <a href={logInHref} className={`${styles.item} ${styles.logIn}`}>
+              Log in
             </a>
-
-            <nav aria-label="Main" className={styles.desktop}>
-              {navItems.map((item) =>
-                "href" in item ? (
-                  <a key={item.label} href={item.href} className={styles.item} onPointerEnter={(e) => isMouse(e) && panelOpen && later(close)} onClick={close}>
-                    {item.label}
-                  </a>
-                ) : (
-                  <button
-                    key={item.label}
-                    type="button"
-                    className={styles.item}
-                    aria-expanded={open === item.label}
-                    aria-controls={`menu-${item.label}`}
-                    onPointerEnter={(e) => isMouse(e) && (panelOpen ? show(item.label) : later(() => show(item.label)))}
-                    onPointerLeave={(e) => isMouse(e) && !panelOpen && clearTimeout(timer.current)}
-                    onClick={(e) => press(e, item.label)}
-                  >
-                    {item.label}
-                    <Icon name="down" size={16} stroke={1.8} className={styles.arrow} />
-                  </button>
-                ),
-              )}
-            </nav>
-
-            <div className={styles.account}>
-              <a href={logInHref} className={`${styles.item} ${styles.logIn}`}>
-                Log in
-              </a>
-              <a href={signUpHref} className={`button small ${styles.signUp}`}>
-                Sign up
-              </a>
-              <button type="button" className={styles.burger} aria-label="Menu" aria-expanded={open === MOBILE} aria-controls="menu-mobile" onClick={toggleSheet}>
-                <i />
-                <i />
-              </button>
-            </div>
+            <a href={signUpHref} className={`button ${styles.signUp}`}>
+              Sign up
+            </a>
+            <button type="button" className={styles.burger} aria-label="Menu" aria-expanded={open === MOBILE} aria-controls="menu-mobile" onClick={toggleSheet}>
+              <i />
+              <i />
+            </button>
           </div>
         </div>
 
         <div className={styles.panel} data-open={panelOpen}>
-          <div className={`wrap ${styles.stage}`}>
-            {groups.map((group, i) => (
-              <div key={group.label} id={`menu-${group.label}`} className={styles.group} data-place={i === shown ? "here" : i < shown ? "before" : "after"}>
-                <p>{group.intro}</p>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <a href={link.href} onClick={close}>
-                        <Icon name={link.icon} size={20} />
-                        <span>
-                          {link.label}
-                          <small>{link.note}</small>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {groups.map((group, i) => (
+            <div key={group.label} id={`menu-${group.label}`} className={styles.group} data-here={i === shown || undefined}>
+              <p>{group.intro}</p>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} onClick={close}>
+                      <span className="chip">
+                        <Icon name={link.icon} size={18} />
+                      </span>
+                      <span>
+                        {link.label}
+                        <small>{link.note}</small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <nav id="menu-mobile" aria-label="Menu" className={styles.sheet} data-open={open === MOBILE}>
@@ -158,28 +161,34 @@ export function Header() {
             {groups.map((group) => (
               <div key={group.label} className={styles.sheetGroup}>
                 <p>{group.label}</p>
-                {group.links.map((link) => (
-                  <a key={link.label} href={link.href} onClick={close}>
-                    {link.label}
-                  </a>
-                ))}
+                <ul className="tree">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href} onClick={close}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
-            {navItems.map(
-              (item) =>
-                "href" in item && (
-                  <a key={item.label} href={item.href} onClick={close}>
-                    {item.label}
-                  </a>
-                ),
-            )}
+            <div className={styles.sheetGroup}>
+              {navItems.map(
+                (item) =>
+                  "href" in item && (
+                    <a key={item.label} href={item.href} onClick={close}>
+                      {item.label}
+                    </a>
+                  ),
+              )}
+            </div>
           </div>
-          <div className={styles.sheetFoot}>
-            <a href={logInHref} className="button ghost" onClick={close}>
-              Log in
-            </a>
+          <div className={`buttons ${styles.sheetFoot}`}>
             <a href={signUpHref} className="button" onClick={close}>
               Sign up
+            </a>
+            <a href={logInHref} className="button light" onClick={close}>
+              Log in
             </a>
           </div>
         </nav>

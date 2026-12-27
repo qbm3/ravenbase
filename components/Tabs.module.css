@@ -1,51 +1,32 @@
 .tabs {
-  position: relative;
-  align-self: flex-start;
-}
-
-.row {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.tab {
   display: inline-flex;
-  align-items: center;
+  max-width: 100%;
+}
+
+.tabs button {
   min-height: 44px;
-  padding: 0 17px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-small);
-  background: rgb(150 176 255 / 0.1);
-  color: var(--white);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: background-color 160ms ease;
+  padding: 0 18px;
+  border: 0;
+  background: var(--chip);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.chosen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 250ms var(--ease-in-out);
-}
-
-.chosen .tab {
-  border-color: var(--white);
+.tabs button[aria-pressed="true"] {
   background: var(--white);
   color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tab:hover {
-    background: rgb(150 176 255 / 0.22);
+  .tabs button[aria-pressed="false"]:hover {
+    background: var(--blue);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .chosen {
-    transition: none;
+@media (max-width: 700px) {
+  .tabs button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 0.9375rem;
   }
 }

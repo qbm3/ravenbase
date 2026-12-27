@@ -1,0 +1,67 @@
+.iso {
+  overflow: visible;
+  view-timeline: --iso block;
+}
+
+.block path {
+  stroke: rgb(150 176 255 / 0.62);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.block path:nth-child(1) {
+  fill: #17203a;
+}
+
+.block path:nth-child(2) {
+  fill: #0a0f1d;
+}
+
+.block path:nth-child(3) {
+  fill: #101729;
+}
+
+.block[data-tone="blue"] path:nth-child(1) {
+  fill: #5f84ff;
+}
+
+.block[data-tone="blue"] path:nth-child(2) {
+  fill: #163cc4;
+}
+
+.block[data-tone="blue"] path:nth-child(3) {
+  fill: var(--blue);
+}
+
+.block[data-tone="white"] path {
+  stroke: var(--white);
+}
+
+.block[data-tone="white"] path:nth-child(1) {
+  fill: var(--white);
+}
+
+.block[data-tone="white"] path:nth-child(2) {
+  fill: #9db4ff;
+}
+
+.block[data-tone="white"] path:nth-child(3) {
+  fill: #d5deff;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .iso .block {
+      animation: drop linear backwards;
+      animation-timeline: --iso;
+      animation-range: entry calc(10% + var(--i) * 50%) cover calc(22% + var(--i) * 16%);
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1.6px);
+  }
+}

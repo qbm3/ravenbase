@@ -188,7 +188,7 @@ export function Globe({ selected, onSelect, open }: Props) {
         const sea = ctx.createRadialGradient(-R * 0.42, -R * 0.62, R * 0.05, -R * 0.1, -R * 0.15, R * 1.12);
         sea.addColorStop(0, "#1f52ff");
         sea.addColorStop(0.45, "#0a1a5c");
-        sea.addColorStop(1, "#04060e");
+        sea.addColorStop(1, "#020409");
         disc(R, sea);
         const rim = ctx.createLinearGradient(-R * 0.7, -R * 0.8, R * 0.35, R * 0.5);
         rim.addColorStop(0, "rgba(255,255,255,.95)");
@@ -245,7 +245,7 @@ export function Globe({ selected, onSelect, open }: Props) {
 
         // Exchanges. The chosen and hovered ones are placed first, so they always keep their label.
         const size = w < 560 ? 12 : 14;
-        ctx.font = `600 ${size}px ${font}`;
+        ctx.font = `500 ${size}px ${font}`;
         ctx.textBaseline = "middle";
         const rank = (i: number) => (i === chosen ? 2 : i === hovered ? 1 : 0);
         const placed = exchanges
@@ -264,7 +264,7 @@ export function Globe({ selected, onSelect, open }: Props) {
             ctx.stroke();
           }
           ctx.fillStyle = isOpen?.[index] ? "#d2ff1c" : "#fff";
-          ctx.strokeStyle = "#04060e";
+          ctx.strokeStyle = "#020409";
           ctx.lineWidth = 2;
           ctx.beginPath();
           circle(x, y, active ? 6 : 4.5);
@@ -291,16 +291,16 @@ export function Globe({ selected, onSelect, open }: Props) {
           if (!spot) return pin;
           const [left, top] = spot;
           taken.push([left, top, left + bw, top + bh]);
-          ctx.fillStyle = active ? "#fff" : "rgba(4,6,14,.72)";
+          ctx.fillStyle = active ? "#fff" : "rgba(2,4,9,.72)";
           ctx.beginPath();
-          ctx.roundRect(left, top, bw, bh, bh / 2);
+          ctx.rect(left, top, bw, bh);
           ctx.fill();
           if (!active) {
             ctx.strokeStyle = "rgba(255,255,255,.28)";
             ctx.lineWidth = 1;
             ctx.stroke();
           }
-          ctx.fillStyle = active ? "#04060e" : "#fff";
+          ctx.fillStyle = active ? "#020409" : "#fff";
           ctx.fillText(name, left + 10, top + bh / 2 + 1);
           return { ...pin, box: [left + cx, top + cy, left + bw + cx, top + bh + cy] };
         });

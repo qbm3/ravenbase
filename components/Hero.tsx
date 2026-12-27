@@ -1,29 +1,38 @@
+import { trust } from "@/lib/content";
 import { signUpHref } from "@/lib/site";
-import { HeroTiles } from "./HeroTiles";
-import { WingField } from "./WingField";
+import { Icon } from "./Icon";
+import { Streaks } from "./Streaks";
 import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
     <section className={styles.hero}>
-      <div className={styles.glow} aria-hidden="true" />
-      <WingField className={styles.field} center={0.36} inner={470} outer={1150} flat={1.18} />
+      <Streaks className={styles.streaks} />
       <div className={styles.words}>
         <h1>
           Build your wealth on <br />
           better trading insight
         </h1>
-        <p>Ravenbase brings your wallet, investment plans, live market prices and professional traders to copy into one global platform.</p>
-        <div className={styles.actions}>
+        <p>Your wallet, investment plans, live prices and professional traders to copy, in one global platform.</p>
+        <div className="buttons">
           <a href={signUpHref} className="button">
             Start trading
           </a>
-          <a href="#instruments" className="button ghost">
+          <a href="#instruments" className="button light">
             Explore markets
           </a>
         </div>
       </div>
-      <HeroTiles />
+      <ul className={styles.trust}>
+        {trust.map(({ icon, text }) => (
+          <li key={text}>
+            <span className="chip">
+              <Icon name={icon} size={18} />
+            </span>
+            {text}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

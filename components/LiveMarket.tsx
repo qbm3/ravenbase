@@ -34,7 +34,7 @@ export function LiveMarket() {
   return (
     <section id="markets" className="section">
       <div className="wrap">
-        <div className="split">
+        <div className="head">
           <h2>
             A clearer view <br />
             of a moving market
@@ -42,7 +42,7 @@ export function LiveMarket() {
           <p>Monitor leading technology stocks, active movers and market heat without leaving your trading view.</p>
         </div>
 
-        <div className={`${styles.chart} glass`}>
+        <div className={`${styles.chart} panel`}>
           <div className={styles.head}>
             <div>
               <h3 className={styles.index}>S&amp;P 500</h3>
@@ -61,7 +61,7 @@ export function LiveMarket() {
               </defs>
               <path d="M0 90H1200M0 180H1200M0 270H1200" stroke="#fff" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
               <path d={`${line}V${HEIGHT}H0Z`} fill="url(#index-area)" />
-              <path d={line} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <path d={line} fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="miter" vectorEffect="non-scaling-stroke" />
             </svg>
             {hover !== null && <i className={styles.hair} style={{ left }} />}
             <i className={styles.dot} style={{ left, top: `${top(points[at].height) * 100}%` }} />
@@ -76,7 +76,7 @@ export function LiveMarket() {
             <ul className={`${styles.movers} number`}>
               {moverLists[list].quotes.map((q) => (
                 <li key={q.symbol}>
-                  <i aria-hidden="true">{q.symbol[0]}</i>
+                  <i aria-hidden="true" className="chip">{q.symbol[0]}</i>
                   <span>
                     <strong>{q.symbol}</strong>
                     <small>{q.name}</small>
@@ -89,7 +89,7 @@ export function LiveMarket() {
           </div>
           <div className={styles.panel}>
             <h3>Market heat today</h3>
-            <p>The brighter the blue, the bigger the rise. A dashed tile fell.</p>
+            <p>The brighter the blue, the bigger the rise. A gray tile fell.</p>
             <ul className={`${styles.heat} number`}>
               {heat.map(({ symbol, change, size }) => (
                 <li key={symbol} data-size={size} data-fell={change < 0 || undefined} style={{ "--rise": Math.min(1, 0.12 + (Math.max(0, change) / 1.4) * 0.88) } as React.CSSProperties}>

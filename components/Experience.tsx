@@ -1,46 +1,42 @@
 import Image from "next/image";
 import { plans } from "@/lib/content";
 import duo from "@/public/images/duo.webp";
-import { Icon } from "./Icon";
-import { Bird } from "./Logo";
 import styles from "./Experience.module.css";
+
+const statement = "Trade global instruments with real-time charts and expert insight, on a platform that is fast and secure.".split(" ");
 
 export function Experience() {
   return (
     <section id="about" className={`section ${styles.experience}`}>
       <div className="wrap">
-        <div className="split">
-          <h2>
-            Experience trading <br />
-            the Ravenbase way
-          </h2>
-          <p>Trade global instruments with real-time charts and expert insight, on a platform that is fast and secure.</p>
-        </div>
-        <div className={styles.pair}>
-          <Image src={duo} alt="Two men in business clothes talking over a laptop" sizes="(max-width: 1000px) 95vw, 930px" className="photo" />
-          <div role="img" aria-label="The Fund your wallet panel in the Ravenbase app" className={`${styles.fund} glass`}>
-            <span className={styles.route}>
-              <i>
-                <Icon name="bank" size={24} />
-              </i>
-              <Icon name="swap" size={20} />
-              <i>
-                <Bird size={24} />
-              </i>
+        <h2 className={styles.title}>Experience trading the Ravenbase way</h2>
+        {/* The words light up one after another as they scroll up the page. */}
+        <p className={styles.statement}>
+          {statement.map((word, i) => (
+            <span key={i} style={{ "--i": i / statement.length } as React.CSSProperties}>
+              {word}{" "}
             </span>
+          ))}
+        </p>
+
+        <div className={styles.pair}>
+          <Image src={duo} alt="Two men in business clothes talking over a laptop" sizes="(max-width: 1000px) 95vw, 1000px" />
+          <div role="img" aria-label="The Fund your wallet panel in the Ravenbase app" className={styles.fund}>
             <strong>Fund your wallet</strong>
             <span>Choose a plan and start trading</span>
-            <span className={styles.choices}>
-              {plans.map(({ name }) => (
-                <em key={name} data-current={name === "Classic" || undefined}>
+            <ul>
+              {plans.map(({ name, range }) => (
+                <li key={name} data-current={name === "Classic" || undefined}>
                   {name}
-                </em>
+                  <span className="number">{range}</span>
+                </li>
               ))}
-            </span>
+            </ul>
             <span className={`${styles.amount} number`}>$7,500.00</span>
             <span className={styles.confirm}>Fund account</span>
           </div>
         </div>
+
         <div className={styles.beliefs}>
           <div>
             <h3>Our values, your goals</h3>
@@ -48,10 +44,6 @@ export function Experience() {
               Ravenbase is built on transparency, security and ease of use. We keep the platform simple, protect your investments to a high standard, and share the
               knowledge and tools behind good investment decisions. New features earn their place by helping you.
             </p>
-            <a href="#legal" className="button ghost">
-              View certificates
-            </a>
-            <p className={styles.operator}>Ravenbase is a trading brand operated by [legal company name].</p>
           </div>
           <div>
             <h3>A mission to open up trading</h3>
@@ -60,6 +52,12 @@ export function Experience() {
               them. We offer it on a transparent, secure and friendly platform, led by innovation, integrity, education and customer focus.
             </p>
           </div>
+        </div>
+        <div className={styles.operator}>
+          <a href="#legal" className="button light">
+            View certificates
+          </a>
+          <p>Ravenbase is a trading brand operated by [legal company name].</p>
         </div>
       </div>
     </section>

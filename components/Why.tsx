@@ -6,32 +6,36 @@ import styles from "./Why.module.css";
 
 export function Why() {
   return (
-    <section id="why" className={`section ${styles.why}`}>
-      <div className={`wrap ${styles.layout}`}>
-        <Image src={woman} alt="A woman reading market charts on a laptop" sizes="(max-width: 1000px) 95vw, 1300px" className="photo" />
-        <div>
-          <h2>
-            Built for traders <br />
-            who expect more
-          </h2>
-          <p className={styles.intro}>Oversight, speed, security and support in every account.</p>
-          <ul>
-            {reasons.map(({ icon, title, text, tags }) => (
-              <li key={title}>
-                <Icon name={icon} size={30} stroke={1.5} />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <span className={styles.tags}>
-                    {tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
+    <section id="why" className="section">
+      <div className="wrap">
+        <div className={styles.top}>
+          <div>
+            <h2>
+              Built for traders <br />
+              who expect more
+            </h2>
+            <p>Oversight, speed, security and support in every account.</p>
+          </div>
+          <Image src={woman} alt="A woman reading market charts on a laptop" sizes="(max-width: 1000px) 95vw, 600px" />
         </div>
+        <ul className={styles.reasons}>
+          {reasons.map(({ icon, title, text, tags }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <div>
+                <p>{text}</p>
+                <ul className="tree">
+                  {tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+              <span className="chip">
+                <Icon name={icon} size={26} />
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,19 @@
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(200px, 26vw, 400px);
+}
+
+.bars i {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(180deg, transparent, var(--blue) 45%, #5f84ff 78%, #d5deff);
+}
+
+.bars i:not(:first-child)::before {
+  position: absolute;
+  inset: -40px auto 0 0;
+  width: 2px;
+  background: var(--dots-y);
+  content: "";
+}

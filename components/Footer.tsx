@@ -1,4 +1,5 @@
 import { contact, footerGroups, legal } from "@/lib/content";
+import { Bars } from "./Bars";
 import { Logo } from "./Logo";
 import styles from "./Footer.module.css";
 
@@ -7,27 +8,30 @@ export function Footer() {
     <footer id="contact" className={styles.footer}>
       <div className={`wrap ${styles.columns}`}>
         <div className={styles.brand}>
-          <Logo size={26} />
+          <Logo size={30} />
           <p>One secure platform to trade global markets, follow live prices and copy experts.</p>
         </div>
         {footerGroups.map(({ title, links }) => (
           <div key={title}>
             <h3>{title}</h3>
-            <ul>
+            <ul className="tree">
               {links.map(({ label, href }) => (
                 <li key={label}>{href ? <a href={href}>{label}</a> : label}</li>
               ))}
             </ul>
           </div>
         ))}
-        <dl className={styles.contact}>
-          {contact.map(([name, value]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div>
+          <h3>Contact</h3>
+          <dl>
+            {contact.map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
       <div id="legal" className={`wrap ${styles.legal}`}>
         {legal.map(([title, text]) => (
@@ -37,10 +41,8 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className={`wrap ${styles.end}`}>
-        <span>© 2026 Ravenbase</span>
-        <span>All rights reserved</span>
-      </div>
+      <p className={`wrap ${styles.end}`}>© 2026 Ravenbase. All rights reserved.</p>
+      <Bars heights={[34, 52, 68, 86, 68, 52, 34]} />
     </footer>
   );
 }

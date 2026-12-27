@@ -1,58 +1,66 @@
 .copy {
-  background:
-    radial-gradient(70% 90% at 0% 100%, rgb(255 255 255 / 0.3) 0, rgb(255 255 255 / 0) 60%),
-    linear-gradient(160deg, var(--navy) 0%, var(--blue) 45%, #1b49e6 100%);
+  background: linear-gradient(200deg, var(--blue), #1741d4 60%, #1233ab);
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  align-items: center;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
 }
 
-.layout h2 {
-  font-size: clamp(1.75rem, 7.2vw, 2.875rem);
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-right: 24px;
 }
 
-.layout p {
-  max-width: 520px;
-  margin: 24px 0 32px;
-  color: var(--white);
+.words h2 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.words p {
+  max-width: 46ch;
+  color: rgb(255 255 255 / 0.88);
+  font-size: 1.1875rem;
 }
 
 .layout img {
-  height: 430px;
-  object-position: 50% 40%;
+  width: 100%;
+  height: clamp(300px, 40vw, 600px);
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 
 .points {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 12px;
+  gap: 8px;
 }
 
 .points li {
-  padding: 20px 24px;
-  border-radius: var(--radius);
-  font-size: 1rem;
+  padding: 20px;
+  background: var(--ink);
 }
 
 .points strong {
   display: block;
-  font-size: 1.1875rem;
-  font-weight: 500;
+  margin-bottom: 4px;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 }
 
 @media (max-width: 1000px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
   }
 
-  .layout img {
-    height: clamp(270px, 55vw, 480px);
+  .words {
+    padding: 0 0 40px;
   }
 }
 

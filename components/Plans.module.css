@@ -1,75 +1,60 @@
 .plans {
-  overflow: hidden;
-  padding-bottom: 0;
-  background: radial-gradient(80% 62% at 62% 104%, rgb(255 255 255 / 0.55) 0, var(--blue) 24%, var(--navy) 58%, rgb(10 26 92 / 0) 100%);
+  padding-top: var(--section);
 }
 
-/* Each plan needs more capital than the one before, so each column stands a step higher. */
+.plans :global(.head) {
+  margin-bottom: 40px;
+  padding-inline: var(--gutter);
+}
+
 .stairs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
-  gap: 12px;
 }
 
+/* Each plan is one step taller than the last. */
 .stairs article {
+  --branch: #fff;
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(460px + var(--step) * 62px);
-  padding: 32px 26px 40px;
-  border: 1px solid rgb(255 255 255 / 0.24);
-  border-bottom: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: linear-gradient(180deg, rgb(130 160 255 / 0.34) 0, rgb(4 6 14 / 0.5) 46%, rgb(4 6 14 / 0.72));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  align-items: flex-start;
+  min-height: calc(470px + var(--step) * 72px);
+  padding: 96px var(--gutter) var(--gutter);
+  background: linear-gradient(180deg, transparent, rgb(31 82 255 / 0.55) 130px, var(--blue) 62%, #3f6bff);
 }
 
-.stairs article:last-child {
-  background: linear-gradient(180deg, rgb(110 143 255 / 0.8) 0, rgb(31 82 255 / 0.6) 34%, rgb(10 26 92 / 0.86));
+.stairs article + article::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--dots-y);
+  content: "";
 }
 
 .stairs h3 {
-  font-size: 2.125rem;
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 .stairs p {
-  margin-top: 8px;
+  margin: 8px 0 32px;
   color: var(--white);
   font-size: 1.1875rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 
 .stairs ul {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.stairs a {
+  width: 100%;
   margin-top: auto;
-  padding: 28px 0;
-}
-
-.stairs li {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-/* The steps climb into place as they are scrolled into view. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
-    .stairs article {
-      animation: climb linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-@keyframes climb {
-  from {
-    transform: translateY(calc(var(--step) * 62px));
-  }
 }
 
 @media (max-width: 1000px) {
@@ -78,22 +63,26 @@
   }
 
   .stairs article {
-    min-height: 0;
-    border-bottom: 1px solid rgb(255 255 255 / 0.24);
-    border-radius: var(--radius);
+    min-height: 470px;
   }
 
-  .plans {
-    padding-bottom: 88px;
+  .stairs article:nth-child(3)::before {
+    display: none;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .stairs {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 
   .stairs article {
-    padding: 28px 24px;
+    min-height: 0;
+    padding-top: 64px;
+  }
+
+  .stairs article + article::before {
+    display: none;
   }
 }

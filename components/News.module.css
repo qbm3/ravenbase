@@ -1,62 +1,73 @@
-.lead {
+/* The icon square sits in the heading like a word. */
+.mark {
+  width: 0.86em;
+  height: 0.86em;
+  vertical-align: -0.1em;
+}
+
+.mark svg {
+  width: 62%;
+  height: 62%;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lead,
+.rest {
+  background: var(--panel);
 }
 
 .lead img {
-  height: 440px;
-  margin-bottom: 24px;
+  width: 100%;
+  height: clamp(240px, 23vw, 350px);
+  object-fit: cover;
 }
 
-.lead h3 {
-  max-width: 600px;
-  font-size: 1.625rem;
-}
-
-.lead p,
-.rest p {
-  margin-top: 12px;
-  font-size: 1rem;
+.lead > div {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
 }
 
 .rest {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0 32px;
-  margin-top: 52px;
+  grid-auto-rows: 1fr;
 }
 
 .rest article {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
+  gap: 12px;
+  margin-inline: 20px;
+  padding-block: 20px;
 }
 
-.rest h3 {
-  font-size: 1.1875rem;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+.rest article + article {
+  background: var(--dots-x);
+}
+
+.grid p {
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 1000px) {
-  .lead {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lead img {
-    height: clamp(250px, 55vw, 460px);
-    margin-bottom: 20px;
-  }
-
-  .lead h3 {
-    font-size: 1.4375rem;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .rest {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    margin-top: 40px;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

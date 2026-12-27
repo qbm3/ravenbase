@@ -21,9 +21,10 @@ Then open http://localhost:3000.
 | Symbols in the live ticker | `components/Ticker.tsx` |
 | Sample prices, movers and the index chart | `lib/markets.ts` |
 | Exchanges and their opening hours | `lib/exchanges.ts` |
-| Colors, spacing, buttons and frosted glass | `app/globals.css` |
+| Colors, spacing, buttons and dotted lines | `app/globals.css` |
 | One section of the homepage | `components/`, one file per section |
-| Pictures | `public/images/` |
+| Photos | `public/images/` |
+| Block drawings (stocks, metals, ETFs and so on) | `lib/iso.ts` |
 
 Text in `[square brackets]` is a placeholder that needs real company details. The ticker at the top shows live prices from TradingView. Prices in the sections below, headlines and quotes are samples.
 

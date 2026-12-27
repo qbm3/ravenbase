@@ -2,7 +2,7 @@
 import type { IconName } from "@/components/Icon";
 
 export type NavLink = { label: string; href: string; note: string; icon: IconName };
-export type NavItem = { label: string; href: string } | { label: string; intro: string; links: NavLink[] };
+export type NavItem = { label: string; href: string; icon: IconName } | { label: string; intro: string; links: NavLink[] };
 
 export const navItems: NavItem[] = [
   {
@@ -32,8 +32,8 @@ export const navItems: NavItem[] = [
       { label: "Headlines", href: "#news", icon: "news", note: "What is shaping prices" },
     ],
   },
-  { label: "Contact", href: "#contact" },
-  { label: "Support", href: "#contact" },
+  { label: "Contact", href: "#contact", icon: "mail" },
+  { label: "Support", href: "#contact", icon: "chat" },
 ];
 
 export const trust: { icon: IconName; text: string }[] = [
@@ -45,10 +45,10 @@ export const trust: { icon: IconName; text: string }[] = [
 export const instruments = [
   { name: "Stocks", image: "stocks", text: "Companies from the world’s major exchanges, open to you from one account.", action: "Trade stocks" },
   { name: "Metals", image: "metals", text: "Gold (XAU), silver (XAG), platinum (XPT) and more.", action: "Trade metals" },
-  { name: "ETFs", image: "etf", text: "One trade, many assets. Diversify with exchange-traded funds.", action: "Trade ETFs" },
-  { name: "IPOs", image: "bell", text: "Be early to high-growth companies going public.", action: "Trade IPOs" },
-  { name: "Securities", image: "shield", text: "Stocks, bonds and options, traded side by side.", action: "Trade securities" },
-  { name: "Bonds", image: "pillars", text: "Steadier, more predictable income from governments and companies.", action: "Trade bonds" },
+  { name: "ETFs", image: "etfs", text: "One trade, many assets. Diversify with exchange-traded funds.", action: "Trade ETFs" },
+  { name: "IPOs", image: "ipos", text: "Be early to high-growth companies going public.", action: "Trade IPOs" },
+  { name: "Securities", image: "securities", text: "Stocks, bonds and options, traded side by side.", action: "Trade securities" },
+  { name: "Bonds", image: "bonds", text: "Steadier, more predictable income from governments and companies.", action: "Trade bonds" },
 ] as const;
 
 export const reasons: { icon: IconName; title: string; text: string; tags: string[] }[] = [

@@ -1,128 +1,142 @@
 .experience {
-  background: linear-gradient(180deg, var(--ink) 0%, var(--navy) 26%, var(--blue) 74%, var(--navy) 100%);
+  --muted: rgb(255 255 255 / 0.86);
+
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue) 55%, #1741d4 100%);
+}
+
+.title {
+  max-width: 14ch;
+}
+
+.statement {
+  max-width: 24ch;
+  margin: 40px 0 clamp(72px, 8vw, 120px) auto;
+  color: var(--white);
+  font-size: clamp(1.75rem, 3.3vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  view-timeline: --statement block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement span {
+      animation: light linear backwards;
+      animation-timeline: --statement;
+      animation-range: cover calc(16% + var(--i) * 24%) cover calc(22% + var(--i) * 24%);
+    }
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.4;
+  }
 }
 
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 8px;
 }
 
 .pair img {
-  height: 540px;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
 }
 
 .fund {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 26px;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
-  text-align: center;
-}
-
-.route {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.route i {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: var(--radius-small);
-  background: rgb(150 176 255 / 0.3);
-}
-
-.route i:last-child {
-  background: var(--white);
-  color: var(--ink);
+  padding: 24px;
+  background: var(--ink);
 }
 
 .fund strong {
-  font-size: 1.375rem;
-  font-weight: 500;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 }
 
-.choices {
+.fund > span:nth-child(2) {
+  color: var(--muted);
+}
+
+.fund ul {
+  margin: 32px 0 auto;
+}
+
+.fund li {
   display: flex;
-  gap: 4px;
+  justify-content: space-between;
+  padding: 13px 12px;
+  background: var(--dots-x);
 }
 
-.choices em {
-  padding: 5px 9px;
-  border-radius: var(--radius);
-  background: rgb(150 176 255 / 0.24);
-  font-size: 0.8125rem;
-  font-style: normal;
-}
-
-.choices [data-current] {
-  background: var(--white);
-  color: var(--ink);
-}
-
-.amount,
-.confirm {
-  align-self: stretch;
-  padding: 12px 16px;
+.fund [data-current] {
+  background: var(--blue);
 }
 
 .amount {
-  border-radius: var(--radius-small);
-  background: rgb(150 176 255 / 0.24);
+  margin-top: 32px;
+  padding: 16px 12px;
+  background: var(--chip);
   font-size: 1.75rem;
-  font-weight: 500;
-  text-align: left;
+  letter-spacing: -0.04em;
 }
 
 .confirm {
-  border-radius: var(--radius-small);
+  padding: 15px;
   background: var(--white);
   color: var(--ink);
-  font-weight: 500;
+  text-align: center;
 }
 
 .beliefs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px 80px;
-  margin-top: 60px;
+  gap: 48px 8px;
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.beliefs > div {
+  padding-top: 24px;
+  background: var(--dots-x);
 }
 
 .beliefs h3 {
-  font-size: 1.75rem;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
 }
 
 .beliefs p {
-  margin-top: 12px;
-  color: rgb(255 255 255 / 0.92);
+  max-width: 58ch;
 }
 
-.beliefs a {
-  margin-top: 24px;
-}
-
-.beliefs .operator {
-  font-size: 0.9375rem;
+.operator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 48px;
 }
 
 @media (max-width: 1000px) {
+  .statement {
+    margin-left: 0;
+  }
+
   .pair,
   .beliefs {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .pair img {
-    height: clamp(270px, 55vw, 480px);
-  }
-
-  .fund {
-    padding: 30px 20px;
+    height: 60vw;
+    min-height: 260px;
   }
 }

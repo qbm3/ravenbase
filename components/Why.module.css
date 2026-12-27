@@ -1,60 +1,86 @@
-.why {
-  padding-top: 0;
-}
-
-.layout {
+.top {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 72px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-bottom: clamp(48px, 6vw, 88px);
 }
 
-.layout img {
-  height: 800px;
-  object-position: 62% 50%;
-}
-
-.layout h2 {
-  font-size: clamp(1.85rem, 7.8vw, 3.125rem);
-}
-
-.intro {
-  max-width: 440px;
-  margin: 18px 0 22px;
-}
-
-.layout li {
+.top > div {
   display: flex;
-  gap: 20px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.layout li p {
-  margin: 6px 0 12px;
-  font-size: 1rem;
+.top p {
+  font-size: 1.1875rem;
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.top img {
+  width: 100%;
+  height: clamp(280px, 32vw, 460px);
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
-.tags span {
-  padding: 3px 12px;
-  border: 1px solid rgb(255 255 255 / 0.34);
-  border-radius: var(--radius);
-  font-size: 0.875rem;
+.reasons > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 24px 40px;
+  padding: 28px 0 44px;
+  background: var(--dots-x);
+}
+
+.reasons > li:last-child {
+  padding-bottom: 0;
+}
+
+/* The blue square marks where each row begins. */
+.reasons > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  content: "";
+}
+
+.reasons h3 {
+  padding-left: 28px;
+  font-size: clamp(2rem, 3.6vw, 3.375rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.reasons p {
+  max-width: 40ch;
+  margin-bottom: 16px;
+}
+
+.reasons :global(.tree) {
+  display: grid;
+  gap: 6px;
+}
+
+.reasons :global(.chip) {
+  width: 52px;
+  height: 52px;
 }
 
 @media (max-width: 1000px) {
-  .layout {
+  .top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
   }
 
-  .layout img {
-    height: clamp(320px, 60vw, 560px);
+  .reasons > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .reasons > li > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-left: 28px;
   }
 }

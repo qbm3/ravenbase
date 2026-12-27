@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
-import styles from "./PhoneScreen.module.css";
+import styles from "./AppScreen.module.css";
 
 const methods: { icon: IconName; name: string; note: string }[] = [
   { icon: "card", name: "Card", note: "Debit or credit" },
@@ -66,9 +66,9 @@ const screens: Record<"register" | "deposit" | "trade", { label: string; content
           $141.83
           <small>+1.02 (+0.72%) today</small>
         </span>
-        <svg viewBox="0 0 220 110" aria-hidden="true">
+        <svg viewBox="0 0 220 110" preserveAspectRatio="none" aria-hidden="true">
           <path d={`${line}V110H0Z`} fill="#1f52ff" fillOpacity=".55" />
-          <path d={line} fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+          <path d={line} fill="none" stroke="#fff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <span className={styles.sides}>
           <b className={styles.action}>Buy</b>
@@ -80,11 +80,10 @@ const screens: Record<"register" | "deposit" | "trade", { label: string; content
 };
 
 /** A drawing of an app screen, not a working one. */
-export function PhoneScreen({ screen }: { screen: keyof typeof screens }) {
+export function AppScreen({ screen }: { screen: keyof typeof screens }) {
   const { label, content } = screens[screen];
   return (
-    <div role="img" aria-label={label} className={styles.phone}>
-      <i />
+    <div role="img" aria-label={label} className={styles.screen}>
       {content}
     </div>
   );

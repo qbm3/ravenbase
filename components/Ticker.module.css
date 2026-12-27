@@ -1,32 +1,32 @@
-/* The widget is 78px tall: a 58px tape and TradingView's credit line under it. */
 .ticker {
-  --tv-widget-font-family: var(--font-sans), sans-serif;
-  --tv-widget-text-color: #fff;
-  --tv-widget-price-text-color: rgb(255 255 255 / 0.76);
-  --tv-widget-text-secondary-color: rgb(255 255 255 / 0.76);
-  --tv-widget-text-tertiary-color: rgb(255 255 255 / 0.62);
-  --tv-widget-link-color: #fff;
-  --tv-widget-positive-color: #d2ff1c;
-  --tv-widget-negative-color: #fff;
-  --tv-widget-border-color: rgb(255 255 255 / 0.12);
-  --tv-widget-attribution-border-color: transparent;
-  --tv-widget-hover-background-color: rgb(255 255 255 / 0.08);
-
-  height: 84px;
+  display: flex;
+  height: 46px;
   overflow: hidden;
   background: var(--ink);
 }
 
-.ticker > tv-ticker-tape {
-  display: block;
-  height: 78px;
-}
-
 .ticker a {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: var(--muted);
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline: var(--gutter) 20px;
+  background: var(--blue);
   font-size: 0.875rem;
   text-decoration: none;
+}
+
+/* A frame keeps its transparent background only while its color scheme matches the page inside it. */
+.ticker iframe {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  color-scheme: normal;
+}
+
+/* On a phone the prices need the room. The tape carries TradingView's logo itself. */
+@media (max-width: 700px) {
+  .ticker a {
+    display: none;
+  }
 }
