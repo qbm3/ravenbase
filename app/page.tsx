@@ -1,4 +1,3 @@
-import { Clients } from "@/components/Clients";
 import { CopyTrading } from "@/components/CopyTrading";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
@@ -24,7 +23,6 @@ export default function Home() {
       <CopyTrading />
       <Plans />
       <News />
-      <Clients />
       <Steps />
     </main>
   );

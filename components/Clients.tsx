@@ -12,7 +12,10 @@ import styles from "./Clients.module.css";
 /** In the order of the quotes. */
 const portraits = [client1, client2, client3];
 
-/** `bare` leaves out the heading, for pages that have their own. */
+/**
+ * Off the site until the client quotes and portraits are approved. README says how to bring it back.
+ * `bare` leaves out the heading, for pages that have their own.
+ */
 export function Clients({ bare = false }: { bare?: boolean }) {
   const [chosen, setChosen] = useState(0);
 

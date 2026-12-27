@@ -4,7 +4,7 @@ import { company, planFeatures } from "./content";
 // The words on every page except the homepage. All of it is sample text to replace before launch.
 
 /** Homepage sections that a page can show again. */
-export type HomeSection = "platform" | "sessions" | "markets" | "copy" | "plans" | "news" | "clients" | "steps";
+export type HomeSection = "platform" | "sessions" | "markets" | "copy" | "plans" | "news" | "steps";
 export type Photo = "duo" | "man" | "woman" | "phone" | "tablet";
 
 export type Block =
@@ -75,11 +75,10 @@ export const pages: Page[] = [
   },
   {
     slug: "clients",
-    name: "Client experiences",
-    title: "What it is like to trade with us",
-    intro: "Sample reviews and figures, until real ones take their place.",
+    name: "Our clients",
+    title: "Built around how you trade",
+    intro: "New traders, active investors and institutions all start from the same clear view.",
     blocks: [
-      { kind: "home", section: "clients" },
       { kind: "columns", title: "Different traders, different needs", items: [{ title: "New traders", text: "They start small, copy a trader they understand and learn from each trade as it happens." }, { title: "Active investors", text: "They keep several markets in one view and move between them during the day." }, { title: "Institutions", text: "They want structure: clear records, steady execution and someone to call." }] },
     ],
   },
