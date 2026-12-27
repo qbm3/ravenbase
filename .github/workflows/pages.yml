@@ -1,4 +1,7 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Publishes two versions to GitHub Pages:
+#   main             at the address of the site
+#   ravenbase-test2  under /test2/, to try the next version before it goes live
+# Runs on every push to main. A push to ravenbase-test2 starts it too (preview.yml on that branch).
 # Needs Settings > Pages > Source set to "GitHub Actions".
 name: Publish to GitHub Pages
 
@@ -31,6 +34,19 @@ jobs:
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # A problem in the test version never stops the live site from publishing.
+      - id: test
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: ravenbase-test2
+          path: test2
+      - if: steps.test.outcome == 'success'
+        continue-on-error: true
+        working-directory: test2
+        run: npm ci && npm run build && mv out ../out/test2
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/test2
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

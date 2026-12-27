@@ -1,0 +1,18 @@
+# Publishes this branch under /test2/ on GitHub Pages. Only main may publish there,
+# so this starts the workflow on main, which builds both versions.
+name: Publish the test version
+
+on:
+  push:
+    branches: [ravenbase-test2]
+
+permissions:
+  actions: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
