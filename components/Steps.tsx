@@ -1,6 +1,7 @@
 import { steps } from "@/lib/content";
 import { signUpHref } from "@/lib/site";
 import { AppScreen } from "./AppScreen";
+import { Button } from "./Button";
 import styles from "./Steps.module.css";
 
 const screens = ["register", "deposit", "trade"] as const;
@@ -15,9 +16,7 @@ export function Steps() {
             you and the market
           </h2>
           <p>Register, deposit, then trade and invest.</p>
-          <a href={signUpHref} className="button">
-            Create account
-          </a>
+          <Button href={signUpHref}>Create account</Button>
         </div>
         <ol className={styles.steps}>
           {steps.map(({ title, text }, i) => (

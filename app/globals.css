@@ -212,49 +212,135 @@ img {
 }
 
 .button {
+  --face: var(--blue);
+  --text: var(--white);
+  --turn: 480ms cubic-bezier(0.625, 0.05, 0, 1);
+
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   min-height: 52px;
-  padding: 0 28px;
-  border: 0;
-  background: var(--blue);
-  color: var(--white);
+  padding: 0 14px 0 24px;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--face);
+  color: var(--text);
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+  transition: transform 160ms var(--ease-out);
+}
+
+.button.light {
+  --face: var(--white);
+  --text: var(--ink);
 }
 
 .button:active {
   transform: scale(0.97);
 }
 
-.button.light {
-  background: var(--white);
-  color: var(--ink);
+/* The panel that comes up behind the words */
+.button::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20% -4%;
+  background: var(--navy);
+  content: "";
+  transform: translateY(125%) rotate(7deg);
+  transition: transform var(--turn);
 }
 
-.button.quiet {
-  background: var(--chip);
+.button-text {
+  height: 1.5em;
+  overflow: clip;
+  line-height: 1.5;
+}
+
+/* The shadow is the second copy of the words, waiting one line below. */
+.button-text span {
+  display: block;
+  text-shadow: 0 1.5em var(--white);
+  transition: transform var(--turn);
+}
+
+.button-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  overflow: clip;
+  background: var(--text);
+  color: var(--face);
+  transition: transform var(--turn), background-color 200ms ease, color 200ms ease;
+}
+
+.button.light .button-icon {
+  background: var(--blue);
+}
+
+.button-icon svg {
+  grid-area: 1 / 1;
+  transition: transform var(--turn);
+}
+
+/* This arrow already points the right way for when the square has turned. */
+.button-icon svg + svg {
+  transform: translateY(170%) rotate(-90deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    background: #4672ff;
+  .button:hover::before {
+    transform: none;
   }
 
-  .button.light:hover {
-    background: #d5deff;
+  .button:hover .button-text span {
+    transform: translateY(-1.5em);
   }
 
-  .button.quiet:hover {
-    background: var(--blue);
+  .button:hover .button-icon {
+    background: var(--white);
+    color: var(--blue);
+    transform: rotate(90deg);
+  }
+
+  .button:hover .button-icon svg {
+    transform: translateX(170%);
+  }
+
+  .button:hover .button-icon svg + svg {
+    transform: rotate(-90deg);
   }
 }
 
-@media (max-width: 400px) {
-  .button {
+/* A picture that opens upward as it scrolls into view. The picture itself is never changed. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .unfold {
+      animation: unfold linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(45% 0 0);
+  }
+}
+
+@media (max-width: 420px) {
+  /* Two joined buttons need the room that the icons take. */
+  .buttons .button:not(:only-child) {
     padding: 0 18px;
+  }
+
+  .buttons .button:not(:only-child) .button-icon {
+    display: none;
   }
 }
 
@@ -267,5 +353,22 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .button:active {
     transform: none;
+  }
+
+  .button,
+  .button::before,
+  .button-text span,
+  .button-icon,
+  .button-icon svg {
+    transition-duration: 0s;
+  }
+
+  .button:hover .button-icon,
+  .button:hover .button-icon svg:first-child {
+    transform: none;
+  }
+
+  .button:hover .button-icon svg + svg {
+    transform: translateY(170%) rotate(-90deg);
   }
 }

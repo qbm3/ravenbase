@@ -7,21 +7,24 @@ import styles from "./News.module.css";
 
 const photos: Record<string, typeof phone> = { phone, tablet };
 
-export function News() {
+/** `bare` leaves out the heading, for pages that have their own. */
+export function News({ bare = false }: { bare?: boolean }) {
   return (
     <section id="news" className="section">
       <div className="wrap">
-        <div className="head">
-          <h2>
-            The headlines{" "}
-            <span className={`chip blue ${styles.mark}`}>
-              <Icon name="news" size={24} stroke={1.4} />
-            </span>{" "}
-            <br />
-            behind the market
-          </h2>
-          <p>Read what is shaping prices and investor sentiment today.</p>
-        </div>
+        {!bare && (
+          <div className="head">
+            <h2>
+              The headlines{" "}
+              <span className={`chip blue ${styles.mark}`}>
+                <Icon name="news" size={24} stroke={1.4} />
+              </span>{" "}
+              <br />
+              behind the market
+            </h2>
+            <p>Read what is shaping prices and investor sentiment today.</p>
+          </div>
+        )}
         <div className={styles.grid}>
           {leadStories.map(({ image, alt, title, topic, age }) => (
             <article key={title} className={styles.lead}>

@@ -1,7 +1,7 @@
 // Homepage copy.
 
 /** Made-up company details, used all over the page. Replace every one before launch, then remove `sampleNote`. */
-const company = {
+export const company = {
   legalName: "Ravenbase Example Ltd",
   regulator: "Sample Financial Authority",
   licence: "000000",
@@ -13,7 +13,7 @@ const company = {
   hours: "8am to 5pm, Monday to Friday",
 };
 export const clientFigures = { rating: "4.9", clients: "15k+" };
-export const sampleNote = "This is a preview. Company details, client reviews and figures are samples.";
+export const sampleNote = "This is a preview. Company details, page text, client reviews and figures are samples.";
 import type { IconName } from "@/components/Icon";
 
 export type NavLink = { label: string; href: string; note: string; icon: IconName };
@@ -24,31 +24,31 @@ export const navItems: NavItem[] = [
     label: "Company",
     intro: "Who we are and what our clients say.",
     links: [
-      { label: "About Ravenbase", href: "#about", icon: "bird", note: "Our values and our mission" },
-      { label: "Why traders choose us", href: "#why", icon: "shield", note: "Oversight, speed and security" },
-      { label: "Client experiences", href: "#clients", icon: "chat", note: "What traders say" },
+      { label: "About Ravenbase", href: "/about", icon: "bird", note: "Our values and our mission" },
+      { label: "Why traders choose us", href: "/why-ravenbase", icon: "shield", note: "Oversight, speed and security" },
+      { label: "Client experiences", href: "/clients", icon: "chat", note: "What traders say" },
     ],
   },
   {
     label: "Trading",
     intro: "What you can trade, and how to go about it.",
     links: [
-      { label: "Instruments", href: "#instruments", icon: "grid", note: "Stocks, metals, ETFs, IPOs and bonds" },
-      { label: "Copy trading", href: "#copy-trading", icon: "swap", note: "Follow experienced traders" },
-      { label: "Plans", href: "#plans", icon: "steps", note: "Four plans, set by capital" },
+      { label: "Instruments", href: "/instruments", icon: "grid", note: "Stocks, metals, ETFs, IPOs and bonds" },
+      { label: "Copy trading", href: "/copy-trading", icon: "swap", note: "Follow experienced traders" },
+      { label: "Plans", href: "/plans", icon: "steps", note: "Four plans, set by capital" },
     ],
   },
   {
     label: "Markets",
     intro: "What is moving, and where it is open.",
     links: [
-      { label: "Live market", href: "#markets", icon: "chart", note: "Movers and market heat" },
-      { label: "World exchanges", href: "#sessions", icon: "globe", note: "Opening hours on the globe" },
-      { label: "Headlines", href: "#news", icon: "news", note: "What is shaping prices" },
+      { label: "Live market", href: "/markets", icon: "chart", note: "Movers and market heat" },
+      { label: "World exchanges", href: "/exchanges", icon: "globe", note: "Opening hours on the globe" },
+      { label: "Headlines", href: "/news", icon: "news", note: "What is shaping prices" },
     ],
   },
-  { label: "Contact", href: "#contact", icon: "mail" },
-  { label: "Support", href: "#contact", icon: "chat" },
+  { label: "Contact", href: "/contact", icon: "mail" },
+  { label: "Support", href: "/support", icon: "chat" },
 ];
 
 export const trust: { icon: IconName; text: string }[] = [
@@ -105,10 +105,9 @@ export const steps = [
   { title: "Trade and invest", text: "Build your portfolio by trading, investing or copying." },
 ];
 
-// Footer entries without an href have no page yet, so they show as plain text.
-export const footerGroups: { title: string; links: { label: string; href?: string }[] }[] = [
-  { title: "Resources", links: [{ label: "Partners and advertising" }, { label: "Services and projects" }, { label: "Help center" }, { label: "Contact us online", href: "#contact" }] },
-  { title: "Company", links: [{ label: "About", href: "#about" }, { label: "Contact", href: "#contact" }, { label: "FAQs" }] },
+export const footerGroups: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: "Resources", links: [{ label: "Partners and advertising", href: "/partners" }, { label: "Services and projects", href: "/services" }, { label: "Help center", href: "/help" }, { label: "Contact us online", href: "/contact" }] },
+  { title: "Company", links: [{ label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "FAQs", href: "/faqs" }] },
 ];
 
 export const contact = [

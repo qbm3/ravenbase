@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { plans } from "@/lib/content";
 import duo from "@/public/images/duo.webp";
+import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { Bird } from "./Logo";
+import { PixelEdge } from "./PixelEdge";
 import styles from "./Experience.module.css";
 
 const statement = "Trade global instruments with real-time charts and expert insight, on a platform that is fast and secure.".split(" ");
@@ -10,6 +12,8 @@ const statement = "Trade global instruments with real-time charts and expert ins
 export function Experience() {
   return (
     <section id="about" className={`section ${styles.experience}`}>
+      <PixelEdge side="top" color="#1f52ff" />
+      <PixelEdge side="bottom" color="#1741d4" />
       <div className="wrap">
         <h2 className={styles.title}>Experience trading the Ravenbase way</h2>
         {/* The words light up one after another as they scroll up the page. */}
@@ -63,9 +67,9 @@ export function Experience() {
             </p>
           </div>
         </div>
-        <a href="#legal" className={`button light ${styles.certificates}`}>
+        <Button href="#legal" light className={styles.certificates}>
           View certificates
-        </a>
+        </Button>
       </div>
     </section>
   );

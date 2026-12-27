@@ -1,17 +1,19 @@
 import { planFeatures, plans } from "@/lib/content";
 import { signUpHref } from "@/lib/site";
+import { Button } from "./Button";
 import styles from "./Plans.module.css";
 
-export function Plans() {
+/** `bare` leaves out the heading, for pages that have their own. */
+export function Plans({ bare = false }: { bare?: boolean }) {
   return (
-    <section id="plans" className={styles.plans}>
-      <div className="head">
+    <section id="plans" className={styles.plans} data-bare={bare || undefined}>
+      {!bare && <div className="head">
         <h2>
           Choose a plan <br />
           built around you
         </h2>
         <p>Each plan is set by capital, so you can match it to your goals, risk tolerance and market access.</p>
-      </div>
+      </div>}
       <div className={styles.stairs}>
         {plans.map(({ name, range }, i) => (
           <article key={name} style={{ "--step": i } as React.CSSProperties}>
@@ -22,9 +24,9 @@ export function Plans() {
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-            <a href={signUpHref} className="button light">
-              Select {name}
-            </a>
+            <Button href={signUpHref} light>
+              {`Select ${name}`}
+            </Button>
           </article>
         ))}
       </div>

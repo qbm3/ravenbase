@@ -38,12 +38,19 @@ const swing = (time: number, period: number) => {
   return wave * wave * (3 - 2 * wave);
 };
 
+/**
+ * How far a drawing is open, 0 to 1. On its own it only breathes a little. `energy` goes from 0 to 1
+ * while the visitor points at it, which opens it at once and keeps it bouncing.
+ */
+const open = (time: number, energy: number, period: number, late = 0) =>
+  swing(time - late, period) * 0.26 * (1 - energy) + (0.72 + 0.28 * Math.sin((time - late) * 3)) * energy;
+
 /** Blocks are painted in order, so each list runs from the back to the front and from the bottom up. */
-export const candles = (time = 0): Block[] =>
+export const candles = (time = 0, energy = 0): Block[] =>
   [1.2, 0.7, 1.7, 1.3, 2.2].flatMap((start, i): Block[] => {
     const x = 0.7 + i * 1.3;
-    const low = start + 0.42 * Math.sin(time * (0.9 + i * 0.13)) * (i % 2 ? -1 : 1);
-    const body = [1.3, 1.1, 1.2, 1.6, 1.9][i] + 0.4 * Math.sin(time * (1.35 - i * 0.11));
+    const low = start + (0.16 + 0.42 * energy) * Math.sin(time * (0.9 + i * 0.13)) * (i % 2 ? -1 : 1);
+    const body = [1.3, 1.1, 1.2, 1.6, 1.9][i] + (0.14 + 0.5 * energy) * Math.sin(time * (1.35 - i * 0.11));
     const tone = i === 4 ? "white" : i % 2 ? "dark" : "blue";
     return [
       { at: [x + 0.27, 1.67, 0], size: [0.06, 0.06, low] },
@@ -52,15 +59,15 @@ export const candles = (time = 0): Block[] =>
     ];
   });
 
-/** One drawing for each market. Each takes the time in seconds and returns its blocks at that moment. */
+/** One drawing for each market. Each takes the time in seconds and the energy, and returns its blocks at that moment. */
 export const drawings = {
   // Candles follow the market up and down.
-  stocks: (time) => [{ at: [0, 0, -0.2], size: [7.1, 3.4, 0.2] }, ...candles(time)],
+  stocks: (time, energy) => [{ at: [0, 0, -0.2], size: [7.1, 3.4, 0.2] }, ...candles(time, energy)],
 
   // Bars lift off the pile one after another, then settle back.
-  metals: (time) => {
-    const middle = swing(time - 0.25, 5) * 0.55;
-    const peak = middle + swing(time, 5) * 0.75;
+  metals: (time, energy) => {
+    const middle = open(time, energy, 5, 0.25) * 0.6;
+    const peak = middle + open(time, energy, 5) * 0.85;
     return [
       ...range(3).map((i): Block => ({ at: [0, i * 1.5, 0], size: [3.6, 1.2, 0.9] })),
       ...range(2).map((i): Block => ({ at: [0, 0.75 + i * 1.5, 0.9 + middle], size: [3.6, 1.2, 0.9], tone: i ? "blue" : "dark" })),
@@ -69,8 +76,8 @@ export const drawings = {
   },
 
   // One fund opens up to show the many assets inside it.
-  etfs: (time) => {
-    const step = 1.2 + swing(time, 6) * 0.42;
+  etfs: (time, energy) => {
+    const step = 1.2 + open(time, energy, 6) * 0.5;
     return range(27).map((i): Block => {
       const [z, y, x] = [Math.floor(i / 9), Math.floor(i / 3) % 3, i % 3];
       const tone = i === 26 ? "white" : [8, 14, 20, 23, 24].includes(i) ? "blue" : "dark";
@@ -79,27 +86,27 @@ export const drawings = {
   },
 
   // Each company grows taller than the last.
-  ipos: (time) =>
+  ipos: (time, energy) =>
     range(5).map((i): Block => {
       const full = 0.5 + i * 0.85;
-      const grown = 1 - swing(time - i * 0.16, 6) * (0.2 + i * 0.13);
+      const grown = 0.62 + open(time, energy, 6, i * 0.3) * (0.3 + i * 0.05);
       return { at: [i * 1.25, 0, 0], size: [1.1, 2.6, full * grown], tone: i === 4 ? "white" : i > 1 ? "blue" : "dark" };
     }),
 
   // Sheets fan apart and slide past each other.
-  securities: (time) => {
-    const open = swing(time, 5.5);
-    const slide = 0.35 + 0.35 * open;
+  securities: (time, energy) => {
+    const spread = open(time, energy, 5.5);
+    const slide = 0.35 + 0.45 * spread;
     return range(5).map((i): Block => ({
-      at: [i % 2 ? slide : 0, i % 2 ? 0 : slide, i * (0.72 + open * 0.42)],
+      at: [i % 2 ? slide : 0, i % 2 ? 0 : slide, i * (0.72 + spread * 0.5)],
       size: [3.8, 3.8, 0.22],
       tone: i === 4 ? "white" : i === 2 ? "blue" : "dark",
     }));
   },
 
   // The columns rise steadily and carry the roof with them.
-  bonds: (time) => {
-    const height = 2.1 + swing(time, 6) * 0.9;
+  bonds: (time, energy) => {
+    const height = 2.1 + open(time, energy, 6) * 1.1;
     const column = (x: number, y: number, tone?: Block["tone"]): Block => ({ at: [x, y, 0.6], size: [0.55, 0.55, height], tone });
     return [
       { at: [0, 0, 0], size: [4.8, 4, 0.3] },
@@ -111,6 +118,6 @@ export const drawings = {
       { at: [0.2, 0.2, 0.6 + height], size: [4.4, 3.6, 0.45], tone: "white" },
     ];
   },
-} satisfies Record<string, (time: number) => Block[]>;
+} satisfies Record<string, (time: number, energy: number) => Block[]>;
 
 export type Drawing = keyof typeof drawings;

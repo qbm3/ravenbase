@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { candles, project, type Block } from "@/lib/iso";
 import { signUpHref } from "@/lib/site";
+import { Button } from "./Button";
 import { Icon, type IconName } from "./Icon";
 import { Blocks } from "./Iso";
 import styles from "./Platform.module.css";
@@ -43,16 +44,40 @@ const corners = [
 
 export function Platform() {
   const [chosen, setChosen] = useState(0);
+  const root = useRef<HTMLElement>(null);
+  const [touched, setTouched] = useState(false);
+  const choose = (i: number) => {
+    setTouched(true);
+    setChosen(i);
+  };
+
+  // While it is on screen the stack shows its layers in turn, until the visitor picks one.
+  useEffect(() => {
+    if (touched || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval>;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearInterval(timer);
+        if (entry.isIntersecting) timer = setInterval(() => setChosen((i) => (i + 1) % parts.length), 2800);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(root.current!);
+    return () => {
+      clearInterval(timer);
+      observer.disconnect();
+    };
+  }, [touched]);
 
   return (
-    <section className={`section ${styles.platform}`}>
+    <section ref={root} className="section">
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.words}>
           <h2>Your trading platform for long-term wealth</h2>
           <ul>
             {parts.map(({ name, text, icon }, i) => (
               <li key={name}>
-                <button type="button" aria-pressed={i === chosen} onClick={() => setChosen(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setChosen(i)}>
+                <button type="button" aria-pressed={i === chosen} onClick={() => choose(i)} onPointerEnter={(e) => e.pointerType === "mouse" && choose(i)}>
                   <span>
                     <strong>{name}</strong>
                     {text}
@@ -64,9 +89,7 @@ export function Platform() {
               </li>
             ))}
           </ul>
-          <a href={signUpHref} className="button">
-            Get started
-          </a>
+          <Button href={signUpHref}>Get started</Button>
         </div>
         <svg className={styles.stack} viewBox="-7.4 -4.6 14.8 23.8" aria-hidden="true">
           {[...parts.keys()].reverse().map((i) => (

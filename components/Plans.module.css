@@ -2,6 +2,10 @@
   padding-top: var(--section);
 }
 
+.plans[data-bare] {
+  padding-top: 0;
+}
+
 .plans :global(.head) {
   margin-bottom: 40px;
   padding-inline: var(--gutter);
@@ -55,6 +59,27 @@
 .stairs a {
   width: 100%;
   margin-top: auto;
+}
+
+/* The steps climb out of the floor, the tallest last. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+    .stairs {
+      view-timeline: --stairs block;
+    }
+
+    .stairs article {
+      animation: climb linear backwards;
+      animation-timeline: --stairs;
+      animation-range: entry calc(var(--step) * 8%) entry calc(50% + var(--step) * 12%);
+    }
+  }
+}
+
+@keyframes climb {
+  from {
+    clip-path: inset(100% 0 0);
+  }
 }
 
 @media (max-width: 1000px) {

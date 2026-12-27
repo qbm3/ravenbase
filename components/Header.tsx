@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { navItems, type NavItem } from "@/lib/content";
 import { logInHref, signUpHref } from "@/lib/site";
+import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
+import { Scramble } from "./Scramble";
+import { SiteLink } from "./SiteLink";
 import styles from "./Header.module.css";
 
 const MOBILE = "mobile";
@@ -86,19 +89,19 @@ export function Header() {
         }}
       >
         <div className={styles.bar}>
-          <a href="#top" className={styles.home} aria-label="Ravenbase home">
+          <SiteLink href="/" className={styles.home} aria-label="Ravenbase home">
             <Logo size={22} />
-          </a>
+          </SiteLink>
 
           <nav aria-label="Main" className={styles.desktop}>
             {navItems.map((item) =>
               "href" in item ? (
-                <a key={item.label} href={item.href} className={styles.item} onPointerEnter={(e) => isMouse(e) && panelOpen && later(close)} onClick={close}>
-                  {item.label}
+                <SiteLink key={item.label} href={item.href} className={styles.item} onPointerEnter={(e) => isMouse(e) && panelOpen && later(close)} onClick={close}>
+                  <Scramble>{item.label}</Scramble>
                   <span className="chip">
                     <Icon name={item.icon} size={16} />
                   </span>
-                </a>
+                </SiteLink>
               ) : (
                 <button
                   key={item.label}
@@ -110,7 +113,7 @@ export function Header() {
                   onPointerLeave={(e) => isMouse(e) && !panelOpen && clearTimeout(timer.current)}
                   onClick={(e) => press(e, item.label)}
                 >
-                  {item.label}
+                  <Scramble>{item.label}</Scramble>
                   <span className="chip">
                     <Icon name="plus" size={16} />
                   </span>
@@ -120,12 +123,12 @@ export function Header() {
           </nav>
 
           <div className={styles.account}>
-            <a href={logInHref} className={`${styles.item} ${styles.logIn}`}>
-              Log in
-            </a>
-            <a href={signUpHref} className={`button ${styles.signUp}`}>
+            <SiteLink href={logInHref} className={`${styles.item} ${styles.logIn}`} onClick={close}>
+              <Scramble>Log in</Scramble>
+            </SiteLink>
+            <Button href={signUpHref} className={styles.signUp} onClick={close}>
               Sign up
-            </a>
+            </Button>
             <button type="button" className={styles.burger} aria-label="Menu" aria-expanded={open === MOBILE} aria-controls="menu-mobile" onClick={toggleSheet}>
               <i />
               <i />
@@ -140,15 +143,15 @@ export function Header() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} onClick={close}>
+                    <SiteLink href={link.href} onClick={close}>
                       <span className="chip">
                         <Icon name={link.icon} size={18} />
                       </span>
                       <span>
-                        {link.label}
+                        <Scramble>{link.label}</Scramble>
                         <small>{link.note}</small>
                       </span>
-                    </a>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
@@ -164,9 +167,9 @@ export function Header() {
                 <ul>
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} onClick={close}>
-                        {link.label}
-                      </a>
+                      <SiteLink href={link.href} onClick={close}>
+                        <Scramble play={open === MOBILE}>{link.label}</Scramble>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -176,20 +179,20 @@ export function Header() {
               {navItems.map(
                 (item) =>
                   "href" in item && (
-                    <a key={item.label} href={item.href} onClick={close}>
-                      {item.label}
-                    </a>
+                    <SiteLink key={item.label} href={item.href} onClick={close}>
+                      <Scramble play={open === MOBILE}>{item.label}</Scramble>
+                    </SiteLink>
                   ),
               )}
             </div>
           </div>
           <div className={`buttons ${styles.sheetFoot}`}>
-            <a href={signUpHref} className="button" onClick={close}>
+            <Button href={signUpHref} onClick={close}>
               Sign up
-            </a>
-            <a href={logInHref} className="button light" onClick={close}>
+            </Button>
+            <Button href={logInHref} light onClick={close}>
               Log in
-            </a>
+            </Button>
           </div>
         </nav>
       </header>

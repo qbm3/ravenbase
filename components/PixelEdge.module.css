@@ -1,0 +1,60 @@
+.edge {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  display: grid;
+  /* Two rows always fit in the space above and below a section, so no words are covered. */
+  grid-template-columns: repeat(36, max(2.8vw, 40px));
+  overflow: clip;
+  pointer-events: none;
+  view-timeline: --edge block;
+}
+
+.edge[data-side="top"] {
+  bottom: calc(100% - 1px);
+}
+
+.edge[data-side="bottom"] {
+  top: calc(100% - 1px);
+}
+
+/* Without scroll animations, the pixels next to the section stay and the rest are left out. */
+.edge i {
+  aspect-ratio: 1;
+  background: var(--color);
+  opacity: 0;
+}
+
+.edge [data-fixed] {
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .edge i {
+      opacity: 1;
+      animation: fill linear both;
+      animation-timeline: --edge;
+      animation-range: cover calc(8% + var(--order) * 48%) cover calc(14% + var(--order) * 48%);
+    }
+
+    /* The lower edge clears again as the section leaves. */
+    .edge[data-side="bottom"] i {
+      animation-name: clear;
+      animation-range: cover calc(66% - var(--order) * 48%) cover calc(72% - var(--order) * 48%);
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes clear {
+  to {
+    opacity: 0;
+  }
+}

@@ -1,5 +1,6 @@
 import { trust } from "@/lib/content";
 import { signUpHref } from "@/lib/site";
+import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { Streaks } from "./Streaks";
 import styles from "./Hero.module.css";
@@ -15,12 +16,10 @@ export function Hero() {
         </h1>
         <p>Your wallet, investment plans, live prices and professional traders to copy, in one global platform.</p>
         <div className="buttons">
-          <a href={signUpHref} className="button">
-            Start trading
-          </a>
-          <a href="#instruments" className="button light">
+          <Button href={signUpHref}>Start trading</Button>
+          <Button href="/instruments" light>
             Explore markets
-          </a>
+          </Button>
         </div>
       </div>
       <ul className={styles.trust}>

@@ -228,3 +228,37 @@
     font-size: 0.875rem;
   }
 }
+
+/* Once, on the way in: the line is drawn from the left and the heat map lights up tile by tile. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plot svg {
+      animation: trace linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+
+    .heat {
+      view-timeline: --heat block;
+    }
+
+    .heat li {
+      animation: light linear backwards;
+      animation-timeline: --heat;
+      animation-range: entry calc(5% + var(--i) * 6%) entry calc(20% + var(--i) * 6%);
+    }
+  }
+}
+
+@keyframes trace {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}

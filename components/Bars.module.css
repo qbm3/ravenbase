@@ -4,6 +4,10 @@
   height: clamp(200px, 26vw, 400px);
 }
 
+.bars {
+  view-timeline: --bars block;
+}
+
 .bars i {
   position: relative;
   flex: 1;
@@ -16,4 +20,21 @@
   width: 2px;
   background: var(--dots-y);
   content: "";
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bars i {
+      transform-origin: 50% 100%;
+      animation: grow linear backwards;
+      animation-timeline: --bars;
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.15);
+  }
 }

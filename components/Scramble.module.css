@@ -1,0 +1,19 @@
+.scramble {
+  position: relative;
+}
+
+.scramble > :last-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  white-space: nowrap;
+}
+
+.scramble[data-on] > :first-child {
+  color: transparent;
+}
+
+.scramble[data-on] > :last-child {
+  display: block;
+}

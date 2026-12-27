@@ -24,7 +24,8 @@ const curve = (p: [number, number][]) =>
     return `${path}C${[...handles, x, y].map((n) => n.toFixed(1)).join(" ")}`;
   }, `M${p[0].map((n) => n.toFixed(1)).join(" ")}`);
 
-export function LiveMarket() {
+/** `bare` leaves out the heading, for pages that have their own. */
+export function LiveMarket({ bare = false }: { bare?: boolean }) {
   const [range, setRange] = useState(YEAR);
   const [hover, setHover] = useState<number | null>(null);
   const [list, setList] = useState(0);
@@ -45,13 +46,15 @@ export function LiveMarket() {
   return (
     <section id="markets" className="section">
       <div className="wrap">
-        <div className="head">
-          <h2>
-            A clearer view <br />
-            of a moving market
-          </h2>
-          <p>Monitor leading technology stocks, active movers and market heat without leaving your trading view.</p>
-        </div>
+        {!bare && (
+          <div className="head">
+            <h2>
+              A clearer view <br />
+              of a moving market
+            </h2>
+            <p>Monitor leading technology stocks, active movers and market heat without leaving your trading view.</p>
+          </div>
+        )}
 
         <div className={`${styles.chart} panel`}>
           <div className={styles.head}>
@@ -103,8 +106,8 @@ export function LiveMarket() {
             <h3>Market heat today</h3>
             <p>Green rose, red fell. The darker the shade, the bigger the move.</p>
             <ul className={`${styles.heat} number`}>
-              {heat.map(({ symbol, change, size }) => (
-                <li key={symbol} data-size={size} data-step={heatStep(change)}>
+              {heat.map(({ symbol, change, size }, i) => (
+                <li key={symbol} data-size={size} data-step={heatStep(change)} style={{ "--i": i } as React.CSSProperties}>
                   {symbol}
                   <span>{formatChange(change)}</span>
                 </li>

@@ -1,0 +1,288 @@
+.top {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(520px, min(76svh, 760px));
+  overflow: hidden;
+  padding: calc(var(--bar) + 72px) var(--gutter) 48px;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top > div {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+.top h1 {
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.top p {
+  max-width: 46ch;
+  margin-top: 32px;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.title {
+  max-width: 15ch;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+
+/* The space above the first block already comes from the page top. */
+.blocks > :first-child {
+  padding-top: clamp(56px, 7vw, 96px);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 8px;
+}
+
+.columns li {
+  padding: 24px 24px 0 0;
+  background: var(--dots-x);
+}
+
+.columns h3 {
+  margin-bottom: 64px;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+}
+
+.columns p {
+  max-width: 38ch;
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 48px 40px;
+}
+
+.questions h2 {
+  max-width: 9ch;
+}
+
+.questions details {
+  background: var(--dots-x);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  cursor: pointer;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary :global(.chip) {
+  width: 36px;
+  height: 36px;
+  transition: background-color 160ms ease;
+}
+
+/* The plus turns into a cross. */
+.questions summary :global(.chip)::before {
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(var(--white), var(--white)) 50% 50% / 16px 1.5px no-repeat,
+    linear-gradient(var(--white), var(--white)) 50% 50% / 1.5px 16px no-repeat;
+  content: "";
+  transition: transform 220ms var(--ease-out);
+}
+
+.questions [open] summary :global(.chip) {
+  background-color: var(--blue);
+}
+
+.questions [open] summary :global(.chip)::before {
+  transform: rotate(45deg);
+}
+
+.questions details p {
+  max-width: 58ch;
+  padding: 0 60px 28px 0;
+}
+
+/* The answer opens to its own height where the browser can animate that. */
+@supports (interpolate-size: allow-keywords) {
+  .questions details {
+    interpolate-size: allow-keywords;
+  }
+
+  .questions details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 240ms var(--ease-out), content-visibility 240ms allow-discrete;
+  }
+
+  .questions details[open]::details-content {
+    height: auto;
+  }
+}
+
+.photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.photo img {
+  width: 100%;
+  height: clamp(280px, 42vw, 620px);
+  object-fit: cover;
+}
+
+.photo > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.photo p {
+  max-width: 44ch;
+  font-size: 1.1875rem;
+}
+
+.instruments {
+  display: grid;
+  gap: 8px;
+}
+
+.instruments article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  background: var(--panel);
+}
+
+.instruments article:nth-child(even) .drawing {
+  order: 1;
+}
+
+.instruments article:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.drawing {
+  width: 100%;
+  height: clamp(240px, 30vw, 420px);
+}
+
+.instruments p {
+  max-width: 34ch;
+  margin: 20px 0 28px;
+  font-size: 1.1875rem;
+}
+
+.instruments ul {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.contact div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 72px;
+  padding: 24px;
+  background: var(--panel);
+}
+
+.contact dt {
+  color: var(--muted);
+}
+
+.contact dd {
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.closing {
+  margin-top: 120px;
+  background: linear-gradient(180deg, var(--blue), #1741d4);
+}
+
+.closing > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+@media (max-width: 1000px) {
+  .columns,
+  .questions,
+  .photo,
+  .instruments article,
+  .instruments article:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns h3 {
+    margin-bottom: 12px;
+  }
+
+  .instruments article {
+    padding: 24px 18px;
+  }
+
+  .instruments article:nth-child(even) .drawing {
+    order: 0;
+  }
+
+  .questions summary {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact div {
+    gap: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questions summary :global(.chip)::before,
+  .questions details::details-content {
+    transition: none;
+  }
+}

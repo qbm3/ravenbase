@@ -1,7 +1,7 @@
 import { instruments } from "@/lib/content";
-import { signUpHref } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Iso } from "./Iso";
+import { SiteLink } from "./SiteLink";
 import styles from "./Instruments.module.css";
 
 export function Instruments() {
@@ -17,7 +17,7 @@ export function Instruments() {
         <ul className={styles.grid}>
           {instruments.map(({ name, image, text, action }) => (
             <li key={name}>
-              <a href={signUpHref}>
+              <SiteLink href={`/instruments#${image}`}>
                 <h3>{name}</h3>
                 <Iso drawing={image} className={styles.drawing} />
                 <p>{text}</p>
@@ -27,7 +27,7 @@ export function Instruments() {
                   </span>
                   {action}
                 </span>
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>

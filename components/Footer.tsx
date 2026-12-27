@@ -1,6 +1,8 @@
 import { contact, footerGroups, legal, sampleNote } from "@/lib/content";
 import { Bars } from "./Bars";
 import { Logo } from "./Logo";
+import { Scramble } from "./Scramble";
+import { SiteLink } from "./SiteLink";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -16,7 +18,11 @@ export function Footer() {
             <h3>{title}</h3>
             <ul>
               {links.map(({ label, href }) => (
-                <li key={label}>{href ? <a href={href}>{label}</a> : label}</li>
+                <li key={label}>
+                  <SiteLink href={href}>
+                    <Scramble>{label}</Scramble>
+                  </SiteLink>
+                </li>
               ))}
             </ul>
           </div>

@@ -5,19 +5,22 @@ import { clientFigures, quotes } from "@/lib/content";
 import { Tabs } from "./Tabs";
 import styles from "./Clients.module.css";
 
-export function Clients() {
+/** `bare` leaves out the heading, for pages that have their own. */
+export function Clients({ bare = false }: { bare?: boolean }) {
   const [chosen, setChosen] = useState(0);
 
   return (
     <section id="clients" className="section">
       <div className={`wrap ${styles.words}`}>
-        <div className={`head ${styles.top}`}>
-          <h2>
-            Client experiences <br />
-            worth sharing
-          </h2>
-          <p>Sample reviews and figures.</p>
-        </div>
+        {!bare && (
+          <div className={`head ${styles.top}`}>
+            <h2>
+              Client experiences <br />
+              worth sharing
+            </h2>
+            <p>Sample reviews and figures.</p>
+          </div>
+        )}
         {/* All quotes share one cell, so the section keeps its height when the quote changes. */}
         <div className={styles.quotes}>
           {quotes.map(({ name, role, text }, i) => (
