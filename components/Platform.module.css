@@ -1,0 +1,157 @@
+.platform {
+  padding-top: 0;
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 116px;
+  padding: 36px 0;
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+}
+
+.grid article {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  padding: 38px 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.grid h3,
+.grid p {
+  position: relative;
+  z-index: 1;
+}
+
+.grid h3 {
+  font-size: 1.75rem;
+}
+
+.grid p {
+  max-width: 330px;
+  margin-top: 10px;
+}
+
+.grid img {
+  position: absolute;
+  height: auto;
+  transition: transform 500ms var(--ease-out);
+}
+
+.live {
+  grid-row: span 2;
+  background: radial-gradient(95% 62% at 72% 108%, rgb(255 255 255 / 0.85) 0, rgb(31 82 255 / 0.95) 26%, var(--navy) 58%, rgb(10 26 92 / 0) 100%);
+}
+
+.live h3 {
+  font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+}
+
+.live img {
+  right: 44px;
+  bottom: 36px;
+  width: 66%;
+}
+
+.wealth {
+  background: radial-gradient(80% 110% at 104% 108%, var(--blue) 0, var(--navy) 48%, rgb(10 26 92 / 0) 100%);
+}
+
+.wealth img {
+  right: 32px;
+  bottom: 30px;
+  width: 48%;
+}
+
+.copy {
+  background: linear-gradient(200deg, rgb(95 132 255 / 0.3), rgb(31 82 255 / 0.08) 70%);
+}
+
+.grid .copy p {
+  max-width: 260px;
+}
+
+.copy img {
+  right: 44px;
+  bottom: -46px;
+  width: 35%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .grid article:hover img {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .trust {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 72px;
+  }
+
+  .trust li {
+    justify-content: flex-start;
+  }
+
+  .grid {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid article {
+    min-height: 410px;
+    padding: 28px;
+  }
+
+  .grid .live {
+    min-height: 540px;
+  }
+
+  .live img {
+    right: 28px;
+    width: min(78%, 460px);
+  }
+
+  .wealth img {
+    width: min(68%, 380px);
+  }
+
+  .copy img {
+    width: min(50%, 260px);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid .copy p {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid img {
+    transition: none;
+  }
+
+  .grid article:hover img {
+    transform: none;
+  }
+}

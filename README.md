@@ -1,2 +1,37 @@
-# ravenbase
-trading website
+# Ravenbase
+
+The marketing website for the Ravenbase trading platform. Built with Next.js and TypeScript.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Where things are
+
+| To change | Open |
+| --- | --- |
+| Words, plans, headlines, quotes, footer | `lib/content.ts` |
+| Sample prices, movers and the index chart | `lib/markets.ts` |
+| Exchanges and their opening hours | `lib/exchanges.ts` |
+| Colors, spacing, buttons and frosted glass | `app/globals.css` |
+| One section of the homepage | `components/`, one file per section |
+| Pictures | `public/images/` |
+
+Text in `[square brackets]` is a placeholder that needs real company details. Prices, headlines and quotes are samples.
+
+## Log in and Sign up
+
+Set the address of the trading app in a file named `.env.local`:
+
+```bash
+NEXT_PUBLIC_APP_URL=https://app.example.com
+```
+
+The buttons then lead to `/login` and `/signup` there. Without it, they lead to the "Three steps" section.

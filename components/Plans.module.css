@@ -1,0 +1,99 @@
+.plans {
+  overflow: hidden;
+  padding-bottom: 0;
+  background: radial-gradient(80% 62% at 62% 104%, rgb(255 255 255 / 0.55) 0, var(--blue) 24%, var(--navy) 58%, rgb(10 26 92 / 0) 100%);
+}
+
+/* Each plan needs more capital than the one before, so each column stands a step higher. */
+.stairs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+.stairs article {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(460px + var(--step) * 62px);
+  padding: 32px 26px 40px;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(180deg, rgb(130 160 255 / 0.34) 0, rgb(4 6 14 / 0.5) 46%, rgb(4 6 14 / 0.72));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.stairs article:last-child {
+  background: linear-gradient(180deg, rgb(110 143 255 / 0.8) 0, rgb(31 82 255 / 0.6) 34%, rgb(10 26 92 / 0.86));
+}
+
+.stairs h3 {
+  font-size: 2.125rem;
+}
+
+.stairs p {
+  margin-top: 8px;
+  color: var(--white);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.stairs ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding: 28px 0;
+}
+
+.stairs li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* The steps climb into place as they are scrolled into view. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+    .stairs article {
+      animation: climb linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes climb {
+  from {
+    transform: translateY(calc(var(--step) * 62px));
+  }
+}
+
+@media (max-width: 1000px) {
+  .stairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stairs article {
+    min-height: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.24);
+    border-radius: var(--radius);
+  }
+
+  .plans {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stairs article {
+    padding: 28px 24px;
+  }
+}

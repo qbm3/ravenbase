@@ -1,0 +1,144 @@
+.sessions {
+  overflow: hidden;
+  background:
+    radial-gradient(48% 60% at 74% 50%, rgb(31 82 255 / 0.42) 0, rgb(10 26 92 / 0.5) 48%, rgb(4 6 14 / 0) 100%),
+    linear-gradient(180deg, var(--navy), var(--ink) 22%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.layout h2 {
+  font-size: clamp(1.85rem, 7.8vw, 3rem);
+}
+
+.intro {
+  max-width: 430px;
+  margin: 20px 0 28px;
+}
+
+/* Tall enough for the largest region, so the section never jumps when the region changes. */
+.hours {
+  min-height: 560px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.city {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 20px;
+  background: rgb(60 96 255 / 0.12);
+  text-align: left;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+}
+
+.city:active {
+  transform: scale(0.985);
+}
+
+.city[aria-pressed="true"] {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(63 107 255 / 0.55);
+}
+
+.name,
+.detail {
+  display: flex;
+  align-items: baseline;
+  gap: 0 11px;
+}
+
+.name {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.name time,
+.detail span {
+  margin-left: auto;
+}
+
+.name i {
+  width: 9px;
+  height: 9px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.name [data-open] {
+  background: var(--lemon);
+}
+
+.detail {
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.9375rem;
+}
+
+.detail span {
+  flex: none;
+}
+
+.note {
+  max-width: 400px;
+  margin-top: 20px;
+  font-size: 0.9375rem;
+}
+
+.globe {
+  min-width: 0;
+  margin-right: -90px;
+}
+
+.globe figcaption {
+  margin-top: -20px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .city[aria-pressed="false"]:hover {
+    background: rgb(60 96 255 / 0.26);
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hours {
+    min-height: 0;
+  }
+
+  .globe {
+    width: calc(100% + 40px);
+    max-width: 680px;
+    margin: 20px auto 0;
+    translate: -20px;
+  }
+
+  .globe figcaption {
+    margin: 0 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,49 @@
+.ticker {
+  height: 40px;
+  overflow: hidden;
+  background: var(--ink);
+  font-size: 0.875rem;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+.track,
+.list {
+  display: inline-flex;
+}
+
+.track {
+  animation: slide 60s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+.list li {
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 26px;
+  border-right: 1px solid var(--line);
+}
+
+.list strong {
+  font-weight: 600;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .track {
+    animation: none;
+  }
+}

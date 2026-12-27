@@ -1,0 +1,108 @@
+// Homepage copy. Text in [square brackets] is a placeholder that needs real company details.
+import type { IconName } from "@/components/Icon";
+
+export type NavLink = { label: string; href: string; note?: string };
+export type NavItem = { label: string; href: string } | { label: string; links: NavLink[] };
+
+export const navItems: NavItem[] = [
+  {
+    label: "Company",
+    links: [
+      { label: "About Ravenbase", href: "#about", note: "Our values and our mission" },
+      { label: "Why traders choose us", href: "#why", note: "Oversight, speed and security" },
+      { label: "Client experiences", href: "#clients", note: "What traders say" },
+    ],
+  },
+  {
+    label: "Trading",
+    links: [
+      { label: "Instruments", href: "#instruments", note: "Stocks, metals, ETFs, IPOs and bonds" },
+      { label: "Copy trading", href: "#copy-trading", note: "Follow experienced traders" },
+      { label: "Plans", href: "#plans", note: "Four plans, set by capital" },
+    ],
+  },
+  {
+    label: "Markets",
+    links: [
+      { label: "Live market", href: "#markets", note: "Movers and market heat" },
+      { label: "World exchanges", href: "#sessions", note: "Opening hours on the globe" },
+      { label: "Headlines", href: "#news", note: "What is shaping prices" },
+    ],
+  },
+  { label: "Contact", href: "#contact" },
+  { label: "Support", href: "#contact" },
+];
+
+export const trust: { icon: IconName; text: string }[] = [
+  { icon: "shield", text: "Protected trading environment" },
+  { icon: "globe", text: "Worldwide market access" },
+  { icon: "chat", text: "Round-the-clock customer support" },
+];
+
+export const instruments = [
+  { name: "Stocks", image: "stocks", text: "Companies from the world’s major exchanges, open to you from one account.", action: "Trade stocks" },
+  { name: "Metals", image: "metals", text: "Gold (XAU), silver (XAG), platinum (XPT) and more.", action: "Trade metals" },
+  { name: "ETFs", image: "etf", text: "One trade, many assets. Diversify with exchange-traded funds.", action: "Trade ETFs" },
+  { name: "IPOs", image: "bell", text: "Be early to high-growth companies going public.", action: "Trade IPOs" },
+  { name: "Securities", image: "shield", text: "Stocks, bonds and options, traded side by side.", action: "Trade securities" },
+  { name: "Bonds", image: "pillars", text: "Steadier, more predictable income from governments and companies.", action: "Trade bonds" },
+] as const;
+
+export const reasons: { icon: IconName; title: string; text: string; tags: string[] }[] = [
+  { icon: "shield", title: "Regulated from the start", text: "[Regulator name] oversees how we handle your investments.", tags: ["Licence [number]", "Audited by [firm]"] },
+  { icon: "bolt", title: "Speed when it counts", text: "Your orders are filled fast and precisely, even when the market is moving.", tags: ["Fast fills", "Low latency"] },
+  { icon: "bank", title: "Separate, secure funds", text: "Your money is held at [custodian bank], away from our balance sheet.", tags: ["Segregated", "Held at [bank]"] },
+  { icon: "chat", title: "Support that never closes", text: "Contact our team at any hour with any account question.", tags: ["24/7", "Live chat"] },
+];
+
+export const plans = [
+  { name: "Standard", range: "$1,000–$4,999" },
+  { name: "Classic", range: "$5,000–$9,999" },
+  { name: "Premium", range: "$10,000–$50,000" },
+  { name: "Elite", range: "$50,000–$500,000" },
+];
+export const planFeatures = ["Available instruments", "Dashboard tracking", "Market tools", "Account support"];
+
+// Sample headlines. Replace with a news feed before launch.
+export const leadStories = [
+  { image: "phone", alt: "A hand holding a phone with a price chart", title: "Bitcoin touches $50,000 just before Christmas, with a large options expiry still to come", topic: "Bitcoin", age: "2 days ago" },
+  { image: "tablet", alt: "A tablet showing candlestick charts beside a trading screen", title: "S&P 500 closes in on a record as the year-end rally gathers pace", topic: "S&P 500", age: "2 days ago" },
+];
+export const stories = [
+  { title: "Nvidia falls 4.6% as chip export worries deepen", topic: "Nvidia", age: "4 days ago" },
+  { title: "Gold holds below $3,700 ahead of inflation figures", topic: "Gold", age: "6 days ago" },
+  { title: "Dollar heads for its strongest year since 2022", topic: "US dollar", age: "2 days ago" },
+  { title: "European shares extend their rally as defense stocks climb", topic: "STOXX 600", age: "5 days ago" },
+];
+
+export const quotes = [
+  { role: "New trader", text: "Everything I check each day, my wallet, plans and market activity, sits on one clear dashboard." },
+  { role: "Investor and trader", text: "Exploring new markets used to feel like too much. With the tools and information together, I stay organized." },
+  { role: "Institutional trader", text: "I can watch the markets that interest me and act on my own research, with more structure than before." },
+];
+
+export const steps = [
+  { title: "Register", text: "Create an account and add your details." },
+  { title: "Deposit", text: "Fund your wallet to activate a plan." },
+  { title: "Trade and invest", text: "Build your portfolio by trading, investing or copying." },
+];
+
+// Footer entries without an href have no page yet, so they show as plain text.
+export const footerGroups: { title: string; links: { label: string; href?: string }[] }[] = [
+  { title: "Resources", links: [{ label: "Partners and advertising" }, { label: "Services and projects" }, { label: "Help center" }, { label: "Contact us online", href: "#contact" }] },
+  { title: "Company", links: [{ label: "About", href: "#about" }, { label: "Contact", href: "#contact" }, { label: "FAQs" }] },
+];
+
+export const contact = [
+  ["Address", "[Office address]"],
+  ["Email", "[Support email]"],
+  ["Phone", "[Phone number]"],
+  ["Opening hours", "[8am to 5pm, Monday to Friday]"],
+] as const;
+
+export const legal = [
+  ["Regulatory information", "[Legal company name] trades as Ravenbase and is authorized by [regulator name], licence [number]. Confirm our status on the regulator’s public register."],
+  ["Our markets", "One Ravenbase account gives access to stocks, ETFs, metals, bonds, IPOs, forex and crypto. Instruments, trading conditions and account features depend on where you live and the account you hold."],
+  ["Risk disclosure", "Trading carries significant risk and does not suit every investor. Prices can move sharply and you may lose some or all of the money you invest. Leverage and margin increase losses as well as profits. Consider your finances, goals, experience and tolerance for risk, trade only with money you can afford to lose, and take independent advice if you need it."],
+  ["General disclaimer", "Information on this website is not investment advice, a recommendation or an offer to buy or sell. Prices and analysis can change without notice. Past performance does not indicate future results, and you are responsible for your own trading decisions."],
+] as const;
