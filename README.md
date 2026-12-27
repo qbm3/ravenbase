@@ -39,4 +39,4 @@ The buttons then lead to `/login` and `/signup` there. Without it, they lead to 
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). In the repository, **Settings > Pages > Source** must be set to **GitHub Actions**.
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). Every push to `ravenbase-test2` publishes that version under `/test2/`, next to the live site. In the repository, **Settings > Pages > Source** must be set to **GitHub Actions**.
