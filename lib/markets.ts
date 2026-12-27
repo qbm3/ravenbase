@@ -57,9 +57,10 @@ const RANGES = [
   { label: "5Y", span: 0.62 },
 ];
 
-/** Sample index history: the same seed always gives the same line, on the server and in the browser. */
-export const indexHistory = RANGES.map(({ label, span }, r) => {
-  let seed = 9173 + r * 611;
+export type Point = { height: number; price: number };
+
+/** A sample price line that ends at `price`: the same seed always gives the same line, on the server and in the browser. */
+const history = (seed: number, span: number, price: number): Point[] => {
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   random(); random(); random();
   let value = 0;
@@ -77,11 +78,14 @@ export const indexHistory = RANGES.map(({ label, span }, r) => {
   const low = Math.min(...calm);
   const reach = Math.max(...calm) - low;
   const last = calm[POINTS - 1];
-  return {
-    label,
-    points: calm.map((v) => ({
-      height: (v - low) / reach, // 0 at the lowest point of the range, 1 at the highest
-      price: INDEX_PRICE * (1 - (span * (last - v)) / reach),
-    })),
-  };
-});
+  return calm.map((v) => ({
+    height: (v - low) / reach, // 0 at the lowest point of the range, 1 at the highest
+    price: price * (1 - (span * (last - v)) / reach),
+  }));
+};
+
+export const indexHistory = RANGES.map(({ label, span }, r) => ({ label, points: history(9173 + r * 611, span, INDEX_PRICE) }));
+
+/** Nvidia today, for the trade screen in the three steps. */
+export const NVIDIA_PRICE = active[0].price;
+export const nvidiaToday = history(5021, 0.011, NVIDIA_PRICE);

@@ -33,26 +33,40 @@
   font-weight: 400;
 }
 
-.switch {
+.screen .switch {
   display: flex;
   margin-bottom: 12px;
-  background: var(--chip);
-  text-align: center;
 }
 
-.switch > * {
+.screen .switch button {
   flex: 1;
-  padding: 9px 4px;
+  padding: 0 4px;
+  font-size: 1rem;
 }
 
-.switch b {
-  background: var(--white);
-  color: var(--ink);
+/* Fills the card, so the button at its end stays in place on every tab. */
+.rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+@starting-style {
+  .rows {
+    opacity: 0;
+  }
+}
+
+.screen .note {
+  padding: 12px 14px;
+  line-height: 1.45rem;
 }
 
 .field,
 .method {
-  position: relative;
   padding: 12px 14px;
   background: var(--panel);
 }
@@ -102,106 +116,24 @@
   letter-spacing: -0.055em;
 }
 
-.chart {
-  position: relative;
-  margin: auto 0 4px;
+/* The same chart as in the live market section, in a smaller size. It runs to the edges of the card. */
+.screen .chart {
+  --band: 30px;
+  --dot: 10px;
+
+  flex: 1;
+  height: auto;
+  min-height: 120px;
+  margin: 8px -20px 4px;
 }
 
 .chart svg {
-  display: block;
-  width: 100%;
-  height: 90px;
+  position: absolute;
+  inset: 0;
 }
 
 .sides {
   display: grid;
   grid-template-columns: 1fr 1fr;
   text-align: center;
-}
-
-/* Three turns of 1.6 seconds. Only one row is marked at a time. */
-[data-screen="register"] .field::after,
-.method::after {
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px #5f84ff;
-  content: "";
-  opacity: 0;
-}
-
-/* The text cursor at the end of the marked field */
-[data-screen="register"] .field::before {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  width: 2px;
-  background: var(--white);
-  content: "";
-  opacity: 0;
-}
-
-/* The chosen method gets a blue square. */
-.method::before {
-  position: absolute;
-  top: calc(50% - 5px);
-  right: 16px;
-  width: 10px;
-  height: 10px;
-  background: var(--blue);
-  content: "";
-  opacity: 0;
-}
-
-/* A soft light that moves along the chart */
-.chart::after {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, rgb(150 176 255 / 0.34), transparent);
-  content: "";
-  opacity: 0;
-}
-
-.chart {
-  overflow: clip;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-screen="register"] .field::after,
-  [data-screen="register"] .field::before,
-  .method::after,
-  .method::before {
-    animation: turn 4800ms ease calc(var(--turn) * 1600ms) infinite;
-  }
-
-  .chart::after {
-    animation: sweep 4800ms var(--ease-in-out) infinite;
-  }
-}
-
-@keyframes turn {
-  0%,
-  37%,
-  100% {
-    opacity: 0;
-  }
-
-  5%,
-  31% {
-    opacity: 1;
-  }
-}
-
-@keyframes sweep {
-  0% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-
-  60%,
-  100% {
-    opacity: 1;
-    transform: translateX(300%);
-  }
 }
