@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { navItems } from "@/lib/content";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { navItems, type NavItem } from "@/lib/content";
 import { logInHref, signUpHref } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import styles from "./Header.module.css";
 
 const MOBILE = "mobile";
+/** Leaves time to cross from a menu button to the panel without closing it. */
+const GRACE = 140;
+
+const groups = navItems.filter((item): item is Extract<NavItem, { links: unknown }> => "links" in item);
 
 export function Header() {
   const [open, setOpen] = useState<string | null>(null);
+  // The group last shown keeps its place in the panel while the panel closes.
+  const [shown, setShown] = useState(0);
   const root = useRef<HTMLElement>(null);
-  const close = () => setOpen(null);
-  const toggle = (name: string) => setOpen((now) => (now === name ? null : name));
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const show = (name: string | null) => {
+    clearTimeout(timer.current);
+    const index = groups.findIndex((g) => g.label === name);
+    if (index >= 0) setShown(index);
+    setOpen(name);
+  };
+  const close = () => show(null);
+  const later = (action: () => void) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(action, GRACE);
+  };
+  const isMouse = (e: ReactPointerEvent) => e.pointerType === "mouse";
+
+  // With a mouse the panel opens on hover, so a click must not close it again. Keys and touch toggle it.
+  const press = (e: MouseEvent, name: string) => {
+    const mouse = (e.nativeEvent as globalThis.PointerEvent).pointerType === "mouse";
+    show(open === name && !mouse ? null : name);
+  };
+
+  const toggleSheet = () => {
+    root.current?.style.setProperty("--sheet-top", `${root.current.getBoundingClientRect().bottom}px`);
+    show(open === MOBILE ? null : MOBILE);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -25,87 +54,136 @@ export function Header() {
       root.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus();
       setOpen(null);
     };
+    // The sheet belongs to the small layout, so it closes when the window grows past it.
+    const wide = window.matchMedia("(min-width: 1001px)");
+    const onWide = () => setOpen(null);
+    if (open === MOBILE) document.documentElement.style.overflow = "hidden";
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
     return () => {
+      document.documentElement.style.overflow = "";
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
     };
   }, [open]);
 
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const panelOpen = open !== null && open !== MOBILE;
+
   return (
-    <header
-      ref={root}
-      className={styles.header}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
-      }}
-    >
-      <div className={`${styles.bar} glass`}>
-        <a href="#top" className={styles.home} aria-label="Ravenbase home">
-          <Logo />
-        </a>
-
-        <nav aria-label="Main" className={styles.desktop}>
-          {navItems.map((item) =>
-            "href" in item ? (
-              <a key={item.label} href={item.href} className={styles.item}>
-                {item.label}
-              </a>
-            ) : (
-              <div key={item.label} className={styles.group}>
-                <button type="button" className={styles.item} aria-expanded={open === item.label} aria-controls={`menu-${item.label}`} onClick={() => toggle(item.label)}>
-                  {item.label}
-                  <Icon name="down" size={16} stroke={2} className={styles.arrow} />
-                </button>
-                <div id={`menu-${item.label}`} className={styles.menu} data-open={open === item.label}>
-                  {item.links.map((link) => (
-                    <a key={link.label} href={link.href} onClick={close}>
-                      {link.label}
-                      <span>{link.note}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ),
-          )}
-        </nav>
-
-        <div className={styles.account}>
-          <a href={logInHref} className={`${styles.item} ${styles.logIn}`}>
-            Log in
-          </a>
-          <a href={signUpHref} className="button small">
-            Sign up
-          </a>
-          <button type="button" className={styles.burger} aria-label="Menu" aria-expanded={open === MOBILE} aria-controls="menu-mobile" onClick={() => toggle(MOBILE)}>
-            <i />
-            <i />
-          </button>
-        </div>
-      </div>
-
-      <nav id="menu-mobile" aria-label="Menu" className={`${styles.menu} ${styles.sheet}`} data-open={open === MOBILE}>
-        {navItems.map((item) =>
-          "href" in item ? (
-            <a key={item.label} href={item.href} onClick={close}>
-              {item.label}
+    <>
+      <div className={styles.dim} data-open={panelOpen} aria-hidden="true" />
+      <header
+        ref={root}
+        className={styles.header}
+        onPointerLeave={(e) => isMouse(e) && panelOpen && later(close)}
+        onPointerEnter={() => clearTimeout(timer.current)}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
+        }}
+      >
+        <div className={styles.bar} data-open={open !== null}>
+          <div className={`wrap ${styles.row}`}>
+            <a href="#top" className={styles.home} aria-label="Ravenbase home">
+              <Logo size={20} />
             </a>
-          ) : (
-            <div key={item.label} className={styles.sheetGroup}>
-              <p>{item.label}</p>
-              {item.links.map((link) => (
-                <a key={link.label} href={link.href} onClick={close}>
-                  {link.label}
-                </a>
-              ))}
+
+            <nav aria-label="Main" className={styles.desktop}>
+              {navItems.map((item) =>
+                "href" in item ? (
+                  <a key={item.label} href={item.href} className={styles.item} onPointerEnter={(e) => isMouse(e) && panelOpen && later(close)} onClick={close}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <button
+                    key={item.label}
+                    type="button"
+                    className={styles.item}
+                    aria-expanded={open === item.label}
+                    aria-controls={`menu-${item.label}`}
+                    onPointerEnter={(e) => isMouse(e) && (panelOpen ? show(item.label) : later(() => show(item.label)))}
+                    onPointerLeave={(e) => isMouse(e) && !panelOpen && clearTimeout(timer.current)}
+                    onClick={(e) => press(e, item.label)}
+                  >
+                    {item.label}
+                    <Icon name="down" size={16} stroke={1.8} className={styles.arrow} />
+                  </button>
+                ),
+              )}
+            </nav>
+
+            <div className={styles.account}>
+              <a href={logInHref} className={`${styles.item} ${styles.logIn}`}>
+                Log in
+              </a>
+              <a href={signUpHref} className={`button small ${styles.signUp}`}>
+                Sign up
+              </a>
+              <button type="button" className={styles.burger} aria-label="Menu" aria-expanded={open === MOBILE} aria-controls="menu-mobile" onClick={toggleSheet}>
+                <i />
+                <i />
+              </button>
             </div>
-          ),
-        )}
-        <a href={logInHref} onClick={close}>
-          Log in
-        </a>
-      </nav>
-    </header>
+          </div>
+        </div>
+
+        <div className={styles.panel} data-open={panelOpen}>
+          <div className={`wrap ${styles.stage}`}>
+            {groups.map((group, i) => (
+              <div key={group.label} id={`menu-${group.label}`} className={styles.group} data-place={i === shown ? "here" : i < shown ? "before" : "after"}>
+                <p>{group.intro}</p>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href} onClick={close}>
+                        <Icon name={link.icon} size={20} />
+                        <span>
+                          {link.label}
+                          <small>{link.note}</small>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <nav id="menu-mobile" aria-label="Menu" className={styles.sheet} data-open={open === MOBILE}>
+          <div className={styles.scroll}>
+            {groups.map((group) => (
+              <div key={group.label} className={styles.sheetGroup}>
+                <p>{group.label}</p>
+                {group.links.map((link) => (
+                  <a key={link.label} href={link.href} onClick={close}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+            {navItems.map(
+              (item) =>
+                "href" in item && (
+                  <a key={item.label} href={item.href} onClick={close}>
+                    {item.label}
+                  </a>
+                ),
+            )}
+          </div>
+          <div className={styles.sheetFoot}>
+            <a href={logInHref} className="button ghost" onClick={close}>
+              Log in
+            </a>
+            <a href={signUpHref} className="button" onClick={close}>
+              Sign up
+            </a>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }

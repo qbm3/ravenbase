@@ -1,5 +1,5 @@
 import { signUpHref } from "@/lib/site";
-import { Dashboard } from "./Dashboard";
+import { HeroTiles } from "./HeroTiles";
 import { WingField } from "./WingField";
 import styles from "./Hero.module.css";
 
@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.glow} aria-hidden="true" />
-      <WingField className={styles.field} center={0.36} inner={400} outer={1080} flat={1.18} />
+      <WingField className={styles.field} center={0.36} inner={470} outer={1150} flat={1.18} />
       <div className={styles.words}>
         <h1>
           Build your wealth on <br />
@@ -23,10 +23,7 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className={styles.screen}>
-        <Dashboard />
-      </div>
-      <div className="horizon" aria-hidden="true" />
+      <HeroTiles />
     </section>
   );
 }

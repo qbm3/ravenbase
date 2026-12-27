@@ -1,53 +1,59 @@
 .header {
   position: sticky;
-  z-index: 10;
-  top: 12px;
-  height: 64px;
-  margin: 20px var(--gutter) -84px;
+  z-index: 20;
+  top: 0;
+  height: var(--bar);
 }
 
 .bar {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  height: 100%;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(4 6 14 / 0.72);
+  backdrop-filter: blur(25px) saturate(150%);
+  transition: background-color 160ms ease;
+}
+
+/* An open menu and the bar read as one surface. */
+.bar[data-open="true"] {
+  background: #070d2b;
+}
+
+.row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  max-width: 1280px;
-  height: 64px;
-  margin-inline: auto;
-  padding: 0 9px 0 24px;
-  border-radius: 64px;
-  background: linear-gradient(140deg, rgb(95 132 255 / 0.34), rgb(10 26 92 / 0.55) 45%, rgb(10 26 92 / 0.7));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 16px 40px -20px rgb(4 6 14 / 0.9);
+  gap: 20px;
+  height: 100%;
 }
 
 .home,
 .item {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   text-decoration: none;
 }
 
 .item {
-  gap: 4px;
-  padding: 0 13px;
+  gap: 6px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 44px;
+  border-radius: 6px;
   background: none;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
   white-space: nowrap;
-  transition: background-color 160ms ease;
+  transition: background-color 120ms ease;
 }
 
 .item[aria-expanded="true"] {
-  background: rgb(150 176 255 / 0.2);
+  background: rgb(150 176 255 / 0.16);
 }
 
 .arrow {
-  transition: transform 180ms var(--ease-out);
+  opacity: 0.76;
+  transition: transform 200ms var(--ease-out);
 }
 
 [aria-expanded="true"] > .arrow {
@@ -60,79 +66,148 @@
   align-items: center;
 }
 
-.account {
-  gap: 4px;
+.desktop {
+  gap: 2px;
 }
 
-.group {
-  position: relative;
+.account {
+  gap: 8px;
+  margin-left: auto;
+}
+
+.account .signUp {
+  min-height: 36px;
+  border-radius: 6px;
+}
+
+/* The page goes quiet behind an open menu. */
+.dim {
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(4 6 14 / 0.86), rgb(4 6 14 / 0.5));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.dim[data-open="true"] {
+  opacity: 1;
 }
 
 /* Closed menus stay in the page, so visibility also takes them out of the tab order. */
-.menu {
+.panel {
   position: absolute;
-  top: calc(100% + 14px);
-  left: -12px;
-  width: 300px;
-  padding: 10px;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  border-radius: 24px;
-  background: linear-gradient(160deg, #14297c, var(--navy));
-  box-shadow: 0 30px 60px -20px rgb(4 6 14 / 0.9);
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-inline: var(--gutter);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(180deg, #070d2b, var(--navy));
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0 round 0 0 12px 12px);
+  transition: clip-path 180ms var(--ease-out), visibility 180ms;
+}
+
+.panel[data-open="true"] {
+  visibility: visible;
+  clip-path: inset(0 0 0 0 round 0 0 12px 12px);
+  transition-duration: 260ms;
+}
+
+.stage {
+  display: grid;
+}
+
+.group {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 32px;
+  padding: 36px 0 40px;
+  transition: opacity 180ms var(--ease-out), transform 260ms var(--ease-out), visibility 180ms;
+}
+
+.group:not([data-place="here"]) {
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.96);
-  transform-origin: 60px -14px;
-  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 150ms;
 }
 
-.menu[data-open="true"] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-duration: 200ms;
+.panel:not([data-open="true"]) .group {
+  visibility: hidden;
 }
 
-.menu a {
-  display: block;
-  padding: 11px 14px;
-  border-radius: 16px;
-  font-weight: 600;
-  line-height: 1.4;
+.group[data-place="before"] {
+  transform: translateX(-24px);
+}
+
+.group[data-place="after"] {
+  transform: translateX(24px);
+}
+
+.group > p {
+  color: var(--white);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.group a {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+  border-radius: var(--radius-small);
+  background: rgb(150 176 255 / 0.1);
   text-decoration: none;
+  transition: background-color 120ms ease;
 }
 
-.menu a span {
+.group small {
   display: block;
+  margin-top: 2px;
   color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 400;
+  font-size: 0.875rem;
 }
 
 .burger {
   position: relative;
   display: none;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border: 0;
-  border-radius: 50%;
-  background: rgb(150 176 255 / 0.2);
+  border-radius: 6px;
+  background: rgb(150 176 255 / 0.18);
+}
+
+/* Reaches the 44px touch size without growing the square. */
+.burger::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
 }
 
 .burger i {
   position: absolute;
-  top: 21px;
-  left: 13px;
+  top: 19px;
+  left: 11px;
   width: 18px;
-  height: 2px;
+  height: 1.5px;
   border-radius: 2px;
   background: currentColor;
-  transform: translateY(-4px);
+  transform: translateY(-3.5px);
   transition: transform 200ms var(--ease-out);
 }
 
 .burger i + i {
-  transform: translateY(4px);
+  transform: translateY(3.5px);
 }
 
 .burger[aria-expanded="true"] i {
@@ -144,84 +219,107 @@
 }
 
 .sheet {
-  display: none;
-  top: calc(100% + 8px);
+  position: absolute;
+  z-index: 1;
+  top: 100%;
   right: 0;
   left: 0;
-  width: auto;
-  max-height: calc(100dvh - 100px);
+  display: none;
+  flex-direction: column;
+  height: calc(100dvh - var(--sheet-top, var(--bar)));
+  background: linear-gradient(180deg, #070d2b, var(--navy));
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 200ms var(--ease-out), visibility 200ms;
+}
+
+.sheet[data-open="true"] {
+  visibility: visible;
+  clip-path: inset(0);
+  transition-duration: 340ms;
+}
+
+.scroll {
+  flex: 1;
+  padding: 8px var(--gutter) 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  transform-origin: calc(100% - 32px) -10px;
+}
+
+.scroll a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  text-decoration: none;
 }
 
 .sheetGroup {
   margin-bottom: 8px;
-  padding-bottom: 8px;
+  padding: 16px 0 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .sheetGroup p {
-  padding: 8px 14px 2px;
   font-size: 0.9375rem;
 }
 
+.sheetFoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .item:hover,
-  .menu a:hover {
-    background: rgb(150 176 255 / 0.2);
+  .item:hover {
+    background: rgb(150 176 255 / 0.16);
+  }
+
+  .group a:hover {
+    background: rgb(150 176 255 / 0.22);
   }
 }
 
 @media (max-width: 1000px) {
-  .header {
-    margin-top: 14px;
-    margin-bottom: -78px;
-  }
-
-  .bar {
-    gap: 8px;
-    padding-left: 18px;
-  }
-
   .desktop,
-  .logIn {
+  .logIn,
+  .panel,
+  .dim {
     display: none;
   }
 
-  .burger,
-  .sheet {
+  .burger {
     display: block;
   }
-}
 
-@media (min-width: 1001px) and (max-width: 1100px) {
-  .bar {
-    gap: 8px;
+  .sheet {
+    display: flex;
   }
 
-  .item {
-    padding: 0 10px;
-  }
-}
-
-@media (max-width: 360px) {
-  .bar {
-    padding-left: 12px;
-  }
-
-  .home {
-    zoom: 0.78;
-  }
-
-  .account :global(.button) {
-    padding: 0 14px;
+  .account .signUp {
+    min-height: 40px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu,
-  .menu[data-open="true"] {
+  .panel,
+  .sheet {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease, visibility 150ms;
+  }
+
+  .panel[data-open="true"],
+  .sheet[data-open="true"] {
+    clip-path: none;
+    opacity: 1;
+  }
+
+  .group,
+  .group[data-place] {
     transform: none;
     transition: opacity 150ms ease, visibility 150ms;
   }

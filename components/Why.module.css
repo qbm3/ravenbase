@@ -44,7 +44,7 @@
 .tags span {
   padding: 3px 12px;
   border: 1px solid rgb(255 255 255 / 0.34);
-  border-radius: 20px;
+  border-radius: var(--radius);
   font-size: 0.875rem;
 }
 

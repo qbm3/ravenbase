@@ -33,9 +33,9 @@
 
 .words > span {
   font-size: 4rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.85;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .words p {

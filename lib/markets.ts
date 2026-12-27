@@ -1,16 +1,4 @@
-// Sample prices. Replace with a market data feed before launch.
-export const ticker = [
-  { name: "S&P 500", price: "7,427.9", change: "+39.8 (+0.54%)" },
-  { name: "US 100", price: "27,978.4", change: "+65.4 (+0.23%)" },
-  { name: "Gold", price: "3,637.035", change: "+11.400 (+0.31%)" },
-  { name: "Bitcoin", price: "49,786", change: "+480 (+0.97%)" },
-  { name: "Ethereum", price: "1,599.7", change: "+21.8 (+1.38%)" },
-  { name: "EUR/USD", price: "1.07093", change: "+0.00372 (+0.35%)" },
-  { name: "Apple", price: "345.67", change: "+3.24 (+0.95%)" },
-  { name: "Tesla", price: "393.52", change: "−0.50 (−0.13%)" },
-  { name: "Nvidia", price: "141.83", change: "+1.02 (+0.72%)" },
-];
-
+// Sample prices for the market sections. The ticker at the top is live, see components/Ticker.tsx. Replace with a market data feed before launch.
 export type Quote = { symbol: string; name: string; price: number; change: number };
 
 const active: Quote[] = [

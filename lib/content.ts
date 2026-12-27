@@ -1,32 +1,35 @@
 // Homepage copy. Text in [square brackets] is a placeholder that needs real company details.
 import type { IconName } from "@/components/Icon";
 
-export type NavLink = { label: string; href: string; note?: string };
-export type NavItem = { label: string; href: string } | { label: string; links: NavLink[] };
+export type NavLink = { label: string; href: string; note: string; icon: IconName };
+export type NavItem = { label: string; href: string } | { label: string; intro: string; links: NavLink[] };
 
 export const navItems: NavItem[] = [
   {
     label: "Company",
+    intro: "Who we are and what our clients say.",
     links: [
-      { label: "About Ravenbase", href: "#about", note: "Our values and our mission" },
-      { label: "Why traders choose us", href: "#why", note: "Oversight, speed and security" },
-      { label: "Client experiences", href: "#clients", note: "What traders say" },
+      { label: "About Ravenbase", href: "#about", icon: "bird", note: "Our values and our mission" },
+      { label: "Why traders choose us", href: "#why", icon: "shield", note: "Oversight, speed and security" },
+      { label: "Client experiences", href: "#clients", icon: "chat", note: "What traders say" },
     ],
   },
   {
     label: "Trading",
+    intro: "What you can trade, and how to go about it.",
     links: [
-      { label: "Instruments", href: "#instruments", note: "Stocks, metals, ETFs, IPOs and bonds" },
-      { label: "Copy trading", href: "#copy-trading", note: "Follow experienced traders" },
-      { label: "Plans", href: "#plans", note: "Four plans, set by capital" },
+      { label: "Instruments", href: "#instruments", icon: "grid", note: "Stocks, metals, ETFs, IPOs and bonds" },
+      { label: "Copy trading", href: "#copy-trading", icon: "swap", note: "Follow experienced traders" },
+      { label: "Plans", href: "#plans", icon: "steps", note: "Four plans, set by capital" },
     ],
   },
   {
     label: "Markets",
+    intro: "What is moving, and where it is open.",
     links: [
-      { label: "Live market", href: "#markets", note: "Movers and market heat" },
-      { label: "World exchanges", href: "#sessions", note: "Opening hours on the globe" },
-      { label: "Headlines", href: "#news", note: "What is shaping prices" },
+      { label: "Live market", href: "#markets", icon: "chart", note: "Movers and market heat" },
+      { label: "World exchanges", href: "#sessions", icon: "globe", note: "Opening hours on the globe" },
+      { label: "Headlines", href: "#news", icon: "news", note: "What is shaping prices" },
     ],
   },
   { label: "Contact", href: "#contact" },

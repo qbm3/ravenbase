@@ -8,6 +8,13 @@ const paths = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   down: "M7 10l5 5 5-5",
   card: "M3 6h18v12H3zM3 10h18",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  steps: "M3 20h18M5 20v-5h5V20M10 15v-5h5v10M15 10V5h4v15",
+  chart: "M3 17l5-6 4 3 8-9M15 5h5v5",
+  news: "M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5",
+  bird: "M3 20L10 8c1.5-3 4-5 7-5 2.5 0 4 1.5 4.5 4M21.5 7L23 9l-3.5 1C18 16 13 18 8 18.5z",
+  pause: "M9 6v12M15 6v12",
+  play: "M8 5.5v13l10.5-6.5z",
   swap: "M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7",
 };
 

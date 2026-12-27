@@ -21,7 +21,7 @@ export function Tabs({ label, options, value, onChange, className = "" }: Props)
       if (!button || !copy.current) return;
       const right = el.offsetWidth - button.offsetLeft - button.offsetWidth;
       const bottom = el.offsetHeight - button.offsetTop - button.offsetHeight;
-      copy.current.style.clipPath = `inset(${button.offsetTop}px ${right}px ${bottom}px ${button.offsetLeft}px round 40px)`;
+      copy.current.style.clipPath = `inset(${button.offsetTop}px ${right}px ${bottom}px ${button.offsetLeft}px round 8px)`;
     };
     place();
     const observer = new ResizeObserver(place);

@@ -44,7 +44,7 @@
   align-self: start;
   padding: 24px 26px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--panel);
   font-size: 1rem;
 }
@@ -60,7 +60,7 @@
 }
 
 .contact dt {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .legal {
@@ -76,7 +76,7 @@
 .legal h4 {
   margin-bottom: 4px;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .end {

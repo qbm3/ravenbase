@@ -1,49 +1,32 @@
+/* The widget is 78px tall: a 58px tape and TradingView's credit line under it. */
 .ticker {
-  height: 40px;
+  --tv-widget-font-family: var(--font-sans), sans-serif;
+  --tv-widget-text-color: #fff;
+  --tv-widget-price-text-color: rgb(255 255 255 / 0.76);
+  --tv-widget-text-secondary-color: rgb(255 255 255 / 0.76);
+  --tv-widget-text-tertiary-color: rgb(255 255 255 / 0.62);
+  --tv-widget-link-color: #fff;
+  --tv-widget-positive-color: #d2ff1c;
+  --tv-widget-negative-color: #fff;
+  --tv-widget-border-color: rgb(255 255 255 / 0.12);
+  --tv-widget-attribution-border-color: transparent;
+  --tv-widget-hover-background-color: rgb(255 255 255 / 0.08);
+
+  height: 84px;
   overflow: hidden;
   background: var(--ink);
+}
+
+.ticker > tv-ticker-tape {
+  display: block;
+  height: 78px;
+}
+
+.ticker a {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
   font-size: 0.875rem;
-  line-height: 40px;
-  white-space: nowrap;
-}
-
-.track,
-.list {
-  display: inline-flex;
-}
-
-.track {
-  animation: slide 60s linear infinite;
-}
-
-.track:hover {
-  animation-play-state: paused;
-}
-
-.list li {
-  display: inline-flex;
-  gap: 8px;
-  padding: 0 26px;
-  border-right: 1px solid var(--line);
-}
-
-.list strong {
-  font-weight: 600;
-}
-
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .track {
-    animation: none;
-  }
+  text-decoration: none;
 }

@@ -18,13 +18,14 @@ Then open http://localhost:3000.
 | To change | Open |
 | --- | --- |
 | Words, plans, headlines, quotes, footer | `lib/content.ts` |
+| Symbols in the live ticker | `components/Ticker.tsx` |
 | Sample prices, movers and the index chart | `lib/markets.ts` |
 | Exchanges and their opening hours | `lib/exchanges.ts` |
 | Colors, spacing, buttons and frosted glass | `app/globals.css` |
 | One section of the homepage | `components/`, one file per section |
 | Pictures | `public/images/` |
 
-Text in `[square brackets]` is a placeholder that needs real company details. Prices, headlines and quotes are samples.
+Text in `[square brackets]` is a placeholder that needs real company details. The ticker at the top shows live prices from TradingView. Prices in the sections below, headlines and quotes are samples.
 
 ## Log in and Sign up
 
