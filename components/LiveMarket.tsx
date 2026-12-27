@@ -1,18 +1,28 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
-import { formatChange, heat, indexHistory, INDEX_PRICE, moverLists } from "@/lib/markets";
+import { formatChange, heat, heatStep, indexHistory, INDEX_PRICE, moverLists } from "@/lib/markets";
 import { Tabs } from "./Tabs";
 import styles from "./LiveMarket.module.css";
 
 const WIDTH = 1200;
 const HEIGHT = 360;
 /** The line stops short of the right edge, so the last price has room to stand out. */
-const REACH = 0.97;
+const REACH = 0.94;
 const YEAR = 3;
 
-const top = (height: number) => 0.9 - height * 0.76;
+const top = (height: number) => 0.8 - height * 0.6;
 const price = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** A smooth line through every point. */
+const curve = (p: [number, number][]) =>
+  p.slice(1).reduce((path, [x, y], i) => {
+    const [x0, y0] = p[i];
+    const before = p[i - 1] ?? p[i];
+    const after = p[i + 2] ?? p[i + 1];
+    const handles = [x0 + (x - before[0]) / 6, y0 + (y - before[1]) / 6, x - (after[0] - x0) / 6, y - (after[1] - y0) / 6];
+    return `${path}C${[...handles, x, y].map((n) => n.toFixed(1)).join(" ")}`;
+  }, `M${p[0].map((n) => n.toFixed(1)).join(" ")}`);
 
 export function LiveMarket() {
   const [range, setRange] = useState(YEAR);
@@ -22,8 +32,9 @@ export function LiveMarket() {
   const { points } = indexHistory[range];
   const last = points.length - 1;
   const at = hover ?? last;
-  const line = `M${points.map((p, i) => `${((i / last) * WIDTH * REACH).toFixed(1)} ${(top(p.height) * HEIGHT).toFixed(1)}`).join("L")}`;
+  const line = curve(points.map((p, i) => [(i / last) * WIDTH * REACH, top(p.height) * HEIGHT]));
   const left = `${(at / last) * REACH * 100}%`;
+  const level = `${top(points[at].height) * 100}%`;
 
   const track = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -55,16 +66,17 @@ export function LiveMarket() {
             <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={`S&P 500 over ${indexHistory[range].label}, sample data, from ${price(points[0].price)} to ${price(INDEX_PRICE)}`}>
               <defs>
                 <linearGradient id="index-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#1f52ff" stopOpacity=".85" />
-                  <stop offset="1" stopColor="#1f52ff" stopOpacity="0" />
+                  <stop offset="0" stopColor="#1f52ff" stopOpacity=".34" />
+                  <stop offset="1" stopColor="#1f52ff" stopOpacity=".04" />
                 </linearGradient>
               </defs>
-              <path d="M0 90H1200M0 180H1200M0 270H1200" stroke="#fff" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
               <path d={`${line}V${HEIGHT}H0Z`} fill="url(#index-area)" />
-              <path d={line} fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="miter" vectorEffect="non-scaling-stroke" />
+              <path d={line} fill="none" stroke="#5f84ff" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
-            {hover !== null && <i className={styles.hair} style={{ left }} />}
-            <i className={styles.dot} style={{ left, top: `${top(points[at].height) * 100}%` }} />
+            {/* The level of the marked price, and the band under it. */}
+            <i className={styles.level} style={{ top: level }} />
+            <i className={styles.band} style={{ left, top: level }} />
+            <i className={styles.dot} style={{ left, top: level }} />
           </div>
         </div>
 
@@ -89,10 +101,10 @@ export function LiveMarket() {
           </div>
           <div className={styles.panel}>
             <h3>Market heat today</h3>
-            <p>The brighter the blue, the bigger the rise. A gray tile fell.</p>
+            <p>Green rose, red fell. The darker the shade, the bigger the move.</p>
             <ul className={`${styles.heat} number`}>
               {heat.map(({ symbol, change, size }) => (
-                <li key={symbol} data-size={size} data-fell={change < 0 || undefined} style={{ "--rise": Math.min(1, 0.12 + (Math.max(0, change) / 1.4) * 0.88) } as React.CSSProperties}>
+                <li key={symbol} data-size={size} data-step={heatStep(change)}>
                   {symbol}
                   <span>{formatChange(change)}</span>
                 </li>

@@ -31,13 +31,22 @@ export const heat: { symbol: string; change: number; size: "large" | "medium" | 
   { symbol: "META", change: 0.91, size: "small" },
   { symbol: "AMZN", change: 0.35, size: "small" },
   { symbol: "TSLA", change: -0.13, size: "small" },
-  { symbol: "SNDK", change: 0.17, size: "small" },
+  { symbol: "AVGO", change: -0.32, size: "small" },
+  { symbol: "AMD", change: -1.34, size: "small" },
+  { symbol: "MU", change: -1.41, size: "small" },
+  { symbol: "INTC", change: -1.6, size: "small" },
+  { symbol: "NFLX", change: 1.3, size: "small" },
 ];
+
+/** The step on TradingView's heat map color scale: -3 is the darkest red, 0 is gray, 3 is the darkest green. */
+export const heatStep = (change: number) => Math.max(-3, Math.min(3, Math.round(change * 2)));
 
 export const formatChange = (n: number) => `${n < 0 ? "−" : "+"}${Math.abs(n).toFixed(2)}%`;
 
 export const INDEX_PRICE = 7427.9;
 const POINTS = 64;
+/** How many neighbors each point is averaged with. Higher makes a calmer line. */
+const CALM = 1.7;
 // How far the index moved over each range, as a share of today's price.
 const RANGES = [
   { label: "1D", span: 0.009 },
@@ -54,12 +63,22 @@ export const indexHistory = RANGES.map(({ label, span }, r) => {
   random(); random(); random();
   let value = 0;
   const walk = Array.from({ length: POINTS }, () => (value += (random() - 0.42) * 2));
-  const low = Math.min(...walk);
-  const reach = Math.max(...walk) - low;
-  const last = walk[POINTS - 1];
+  const calm = walk.map((_, i) => {
+    let sum = 0;
+    let weights = 0;
+    for (let k = -4; k <= 4; k++) {
+      const weight = Math.exp(-((k / CALM) ** 2));
+      sum += walk[Math.max(0, Math.min(POINTS - 1, i + k))] * weight;
+      weights += weight;
+    }
+    return sum / weights;
+  });
+  const low = Math.min(...calm);
+  const reach = Math.max(...calm) - low;
+  const last = calm[POINTS - 1];
   return {
     label,
-    points: walk.map((v) => ({
+    points: calm.map((v) => ({
       height: (v - low) / reach, // 0 at the lowest point of the range, 1 at the highest
       price: INDEX_PRICE * (1 - (span * (last - v)) / reach),
     })),

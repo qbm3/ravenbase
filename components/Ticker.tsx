@@ -25,9 +25,6 @@ const src = `https://www.tradingview-widget.com/embed-widget/ticker-tape/?locale
 export function Ticker() {
   return (
     <div role="region" aria-label="Live market prices" className={styles.ticker}>
-      <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener nofollow">
-        Live prices by TradingView
-      </a>
       <iframe src={src} title="Live prices from TradingView" />
     </div>
   );

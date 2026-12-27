@@ -23,7 +23,7 @@ export function Sessions() {
         <div className={styles.words}>
           <h2>The world’s markets at a glance</h2>
           <p className={styles.intro}>Check which major exchanges are trading now and how long until the others open.</p>
-          <Tabs label="Region" options={regions} value={region} onChange={(r) => select(exchanges.findIndex((e) => e.region === r))} />
+          <Tabs label="Region" options={regions} value={region} onChange={(r) => select(exchanges.findIndex((e) => e.region === r))} className={styles.regions} />
           <div className={styles.hours}>
             <ul className={styles.list}>
               {exchanges.map((exchange, i) => {

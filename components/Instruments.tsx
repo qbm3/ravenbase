@@ -1,5 +1,4 @@
 import { instruments } from "@/lib/content";
-import { drawings } from "@/lib/iso";
 import { signUpHref } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Iso } from "./Iso";
@@ -20,7 +19,7 @@ export function Instruments() {
             <li key={name}>
               <a href={signUpHref}>
                 <h3>{name}</h3>
-                <Iso blocks={drawings[image]} className={styles.drawing} />
+                <Iso drawing={image} className={styles.drawing} />
                 <p>{text}</p>
                 <span className={styles.action}>
                   <span className="chip">

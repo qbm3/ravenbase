@@ -38,24 +38,37 @@
   height: 100%;
 }
 
-.hair,
+.level,
+.band,
 .dot {
   position: absolute;
   pointer-events: none;
 }
 
-.hair {
-  top: 0;
+.level {
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, rgb(95 132 255 / 0.75) 0 8px, transparent 8px 18px);
+}
+
+.band {
   bottom: 0;
-  width: 2px;
-  background: var(--dots-y);
+  width: clamp(28px, 3.6vw, 52px);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.85)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(180deg, rgb(31 82 255 / 0.1), rgb(31 82 255 / 0.9));
+  transform: translateX(-50%);
 }
 
 .dot {
   width: 14px;
   height: 14px;
   margin: -7px;
-  background: var(--lemon);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 11px rgb(150 176 255 / 0.24);
 }
 
 .pair {
@@ -89,6 +102,9 @@
 }
 
 .movers {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
   margin-top: 16px;
 }
 
@@ -145,12 +161,35 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 12px;
-  background: rgb(31 82 255 / var(--rise));
+  background: #363a45;
   line-height: 1.2;
 }
 
-.heat [data-fell] {
-  background: var(--chip);
+/* TradingView's own heat map colors. The two light shades take dark text to stay readable. */
+.heat [data-step="1"] {
+  background: #42bd7f;
+  color: var(--ink);
+}
+
+.heat [data-step="2"] {
+  background: #089950;
+}
+
+.heat [data-step="3"] {
+  background: #056636;
+}
+
+.heat [data-step="-1"] {
+  background: #f77c80;
+  color: var(--ink);
+}
+
+.heat [data-step="-2"] {
+  background: #f23645;
+}
+
+.heat [data-step="-3"] {
+  background: #991f29;
 }
 
 .heat [data-size="large"] {

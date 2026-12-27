@@ -1,32 +1,14 @@
 .ticker {
-  display: flex;
   height: 46px;
   overflow: hidden;
   background: var(--ink);
 }
 
-.ticker a {
-  display: flex;
-  flex: none;
-  align-items: center;
-  padding-inline: var(--gutter) 20px;
-  background: var(--blue);
-  font-size: 0.875rem;
-  text-decoration: none;
-}
-
 /* A frame keeps its transparent background only while its color scheme matches the page inside it. */
 .ticker iframe {
-  flex: 1;
-  min-width: 0;
+  display: block;
+  width: 100%;
   height: 46px;
   border: 0;
   color-scheme: normal;
-}
-
-/* On a phone the prices need the room. The tape carries TradingView's logo itself. */
-@media (max-width: 700px) {
-  .ticker a {
-    display: none;
-  }
 }

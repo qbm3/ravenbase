@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { plans } from "@/lib/content";
 import duo from "@/public/images/duo.webp";
+import { Icon } from "./Icon";
+import { Bird } from "./Logo";
 import styles from "./Experience.module.css";
 
 const statement = "Trade global instruments with real-time charts and expert insight, on a platform that is fast and secure.".split(" ");
@@ -22,16 +24,24 @@ export function Experience() {
         <div className={styles.pair}>
           <Image src={duo} alt="Two men in business clothes talking over a laptop" sizes="(max-width: 1000px) 95vw, 1000px" />
           <div role="img" aria-label="The Fund your wallet panel in the Ravenbase app" className={styles.fund}>
+            <span className={styles.route}>
+              <i>
+                <Icon name="bank" size={26} />
+              </i>
+              <Icon name="swap" size={22} />
+              <i>
+                <Bird size={27} />
+              </i>
+            </span>
             <strong>Fund your wallet</strong>
             <span>Choose a plan and start trading</span>
-            <ul>
-              {plans.map(({ name, range }) => (
-                <li key={name} data-current={name === "Classic" || undefined}>
+            <span className={styles.choices}>
+              {plans.map(({ name }) => (
+                <em key={name} data-current={name === "Classic" || undefined}>
                   {name}
-                  <span className="number">{range}</span>
-                </li>
+                </em>
               ))}
-            </ul>
+            </span>
             <span className={`${styles.amount} number`}>$7,500.00</span>
             <span className={styles.confirm}>Fund account</span>
           </div>
@@ -53,12 +63,9 @@ export function Experience() {
             </p>
           </div>
         </div>
-        <div className={styles.operator}>
-          <a href="#legal" className="button light">
-            View certificates
-          </a>
-          <p>Ravenbase is a trading brand operated by [legal company name].</p>
-        </div>
+        <a href="#legal" className={`button light ${styles.certificates}`}>
+          View certificates
+        </a>
       </div>
     </section>
   );
