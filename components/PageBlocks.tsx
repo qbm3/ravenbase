@@ -9,6 +9,7 @@ import phone from "@/public/images/phone.webp";
 import tablet from "@/public/images/tablet.webp";
 import woman from "@/public/images/woman.webp";
 import { Button } from "./Button";
+import { Clients } from "./Clients";
 import { CopyTrading } from "./CopyTrading";
 import { Iso } from "./Iso";
 import { LiveMarket } from "./LiveMarket";
@@ -31,6 +32,7 @@ const homeSections: Record<HomeSection, ReactNode> = {
   copy: <CopyTrading />,
   plans: <Plans bare />,
   news: <News bare />,
+  clients: <Clients bare />,
   steps: <Steps />,
 };
 

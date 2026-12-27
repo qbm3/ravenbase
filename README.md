@@ -34,10 +34,6 @@ Then open http://localhost:3000.
 
 Company details, client names, client figures and the text of the inner pages are made up. The details sit together at the top of `lib/content.ts` (client names are next to their quotes). Replace them before launch, together with the portraits (`public/images/client-*.webp`), then remove `sampleNote`. The ticker at the top shows live prices from TradingView. Prices in the sections below, headlines and quotes are samples.
 
-## Client quotes
-
-The client section (quotes, portraits, rating and client count) is off the site until its content is approved. To bring it back, put the approved content in `quotes` and `clientFigures` in `lib/content.ts`, replace the portraits, and add `<Clients />` after `<News />` in `app/page.tsx`.
-
 ## Log in and Sign up
 
 Set the address of the trading app in a file named `.env.local`:

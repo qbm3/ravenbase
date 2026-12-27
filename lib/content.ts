@@ -13,7 +13,7 @@ export const company = {
   hours: "8am to 5pm, Monday to Friday",
 };
 export const clientFigures = { rating: "4.9", clients: "15k+" };
-export const sampleNote = "This is a preview. Company details, page text, headlines and prices below the ticker are samples.";
+export const sampleNote = "This is a preview. Company details, page text, client reviews and figures are samples.";
 import type { IconName } from "@/components/Icon";
 
 export type NavLink = { label: string; href: string; note: string; icon: IconName };
@@ -22,11 +22,11 @@ export type NavItem = { label: string; href: string; icon: IconName } | { label:
 export const navItems: NavItem[] = [
   {
     label: "Company",
-    intro: "Who we are and who we work with.",
+    intro: "Who we are and what our clients say.",
     links: [
       { label: "About Ravenbase", href: "/about", icon: "bird", note: "Our values and our mission" },
       { label: "Why traders choose us", href: "/why-ravenbase", icon: "shield", note: "Oversight, speed and security" },
-      { label: "Our clients", href: "/clients", icon: "chat", note: "New traders to institutions" },
+      { label: "Client experiences", href: "/clients", icon: "chat", note: "What traders say" },
     ],
   },
   {
