@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { quotes } from "@/lib/content";
+import { clientFigures, quotes } from "@/lib/content";
 import { Tabs } from "./Tabs";
 import styles from "./Clients.module.css";
 
@@ -11,17 +11,20 @@ export function Clients() {
   return (
     <section id="clients" className="section">
       <div className={`wrap ${styles.words}`}>
-        <h2>
-          Client experiences <br />
-          worth sharing
-        </h2>
+        <div className={`head ${styles.top}`}>
+          <h2>
+            Client experiences <br />
+            worth sharing
+          </h2>
+          <p>Sample reviews and figures.</p>
+        </div>
         {/* All quotes share one cell, so the section keeps its height when the quote changes. */}
         <div className={styles.quotes}>
-          {quotes.map(({ role, text }, i) => (
+          {quotes.map(({ name, role, text }, i) => (
             <figure key={role} data-chosen={i === chosen || undefined}>
               <blockquote>{text}</blockquote>
               <figcaption>
-                <strong>[Client name]</strong>
+                <strong>{name}</strong>
                 {role}
               </figcaption>
             </figure>
@@ -31,11 +34,11 @@ export function Clients() {
         <dl className={styles.figures}>
           <div>
             <dt>Client rating</dt>
-            <dd className="number">[4.9]</dd>
+            <dd className="number">{clientFigures.rating}</dd>
           </div>
           <div>
             <dt>Clients worldwide</dt>
-            <dd className="number">[15k+]</dd>
+            <dd className="number">{clientFigures.clients}</dd>
           </div>
         </dl>
       </div>

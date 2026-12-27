@@ -7,8 +7,6 @@
 }
 
 .columns {
-  --branch: rgb(255 255 255 / 0.4);
-
   display: grid;
   grid-template-columns: 1.7fr 1fr 1fr 1.4fr;
   gap: 48px 32px;
@@ -35,10 +33,6 @@
   padding-block: 4px;
 }
 
-.columns li::before {
-  top: 10px;
-}
-
 .columns li a {
   color: var(--white);
   text-decoration-color: rgb(255 255 255 / 0.4);
@@ -53,6 +47,10 @@
 .columns dl > div {
   display: grid;
   grid-template-columns: 110px 1fr;
+}
+
+.columns dd {
+  text-wrap: balance;
 }
 
 .columns dt {
@@ -104,9 +102,5 @@
   .columns li a {
     display: inline-block;
     padding-block: 8px;
-  }
-
-  .columns li:has(a)::before {
-    top: 18px;
   }
 }

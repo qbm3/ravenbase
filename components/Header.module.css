@@ -226,10 +226,6 @@
   text-decoration: none;
 }
 
-.scroll li::before {
-  top: 18px;
-}
-
 .sheetGroup {
   padding: 18px 0 12px;
   background: var(--dots-x);

@@ -1,4 +1,4 @@
-import { contact, footerGroups, legal } from "@/lib/content";
+import { contact, footerGroups, legal, sampleNote } from "@/lib/content";
 import { Bars } from "./Bars";
 import { Logo } from "./Logo";
 import styles from "./Footer.module.css";
@@ -14,7 +14,7 @@ export function Footer() {
         {footerGroups.map(({ title, links }) => (
           <div key={title}>
             <h3>{title}</h3>
-            <ul className="tree">
+            <ul>
               {links.map(({ label, href }) => (
                 <li key={label}>{href ? <a href={href}>{label}</a> : label}</li>
               ))}
@@ -41,7 +41,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <p className={`wrap ${styles.end}`}>© 2026 Ravenbase. All rights reserved.</p>
+      <p className={`wrap ${styles.end}`}>© 2026 Ravenbase. All rights reserved. {sampleNote}</p>
       <Bars heights={[34, 52, 68, 86, 68, 52, 34]} />
     </footer>
   );

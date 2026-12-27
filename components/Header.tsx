@@ -161,7 +161,7 @@ export function Header() {
             {groups.map((group) => (
               <div key={group.label} className={styles.sheetGroup}>
                 <p>{group.label}</p>
-                <ul className="tree">
+                <ul>
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <a href={link.href} onClick={close}>

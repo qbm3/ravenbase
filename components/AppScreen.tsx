@@ -48,6 +48,7 @@ const screens: Record<"register" | "deposit" | "trade", { label: string; content
             </span>
           </span>
         ))}
+        <b className={styles.action}>Deposit funds</b>
       </>
     ),
   },

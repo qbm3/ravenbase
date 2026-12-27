@@ -1,4 +1,19 @@
-// Homepage copy. Text in [square brackets] is a placeholder that needs real company details.
+// Homepage copy.
+
+/** Made-up company details, used all over the page. Replace every one before launch, then remove `sampleNote`. */
+const company = {
+  legalName: "Ravenbase Example Ltd",
+  regulator: "Sample Financial Authority",
+  licence: "000000",
+  auditor: "Example Audit",
+  bank: "Example Bank",
+  address: "100 Example Street, Sample City",
+  email: "support@example.com",
+  phone: "+1 202 555 0100",
+  hours: "8am to 5pm, Monday to Friday",
+};
+export const clientFigures = { rating: "4.9", clients: "15k+" };
+export const sampleNote = "This is a preview. Company details, client reviews and figures are samples.";
 import type { IconName } from "@/components/Icon";
 
 export type NavLink = { label: string; href: string; note: string; icon: IconName };
@@ -52,9 +67,9 @@ export const instruments = [
 ] as const;
 
 export const reasons: { icon: IconName; title: string; text: string; tags: string[] }[] = [
-  { icon: "shield", title: "Regulated from the start", text: "[Regulator name] oversees how we handle your investments.", tags: ["Licence [number]", "Audited by [firm]"] },
+  { icon: "shield", title: "Regulated from the start", text: `The ${company.regulator} oversees how we handle your investments.`, tags: [`Licence ${company.licence}`, `Audited by ${company.auditor}`] },
   { icon: "bolt", title: "Speed when it counts", text: "Your orders are filled fast and precisely, even when the market is moving.", tags: ["Fast fills", "Low latency"] },
-  { icon: "bank", title: "Separate, secure funds", text: "Your money is held at [custodian bank], away from our balance sheet.", tags: ["Segregated", "Held at [bank]"] },
+  { icon: "bank", title: "Separate, secure funds", text: `Your money is held at ${company.bank}, away from our balance sheet.`, tags: ["Segregated", `Held at ${company.bank}`] },
   { icon: "chat", title: "Support that never closes", text: "Contact our team at any hour with any account question.", tags: ["24/7", "Live chat"] },
 ];
 
@@ -79,9 +94,9 @@ export const stories = [
 ];
 
 export const quotes = [
-  { role: "New trader", text: "Everything I check each day, my wallet, plans and market activity, sits on one clear dashboard." },
-  { role: "Investor and trader", text: "Exploring new markets used to feel like too much. With the tools and information together, I stay organized." },
-  { role: "Institutional trader", text: "I can watch the markets that interest me and act on my own research, with more structure than before." },
+  { name: "Jane Doe", role: "New trader", text: "Everything I check each day, my wallet, plans and market activity, sits on one clear dashboard." },
+  { name: "John Doe", role: "Investor and trader", text: "Exploring new markets used to feel like too much. With the tools and information together, I stay organized." },
+  { name: "Alex Sample", role: "Institutional trader", text: "I can watch the markets that interest me and act on my own research, with more structure than before." },
 ];
 
 export const steps = [
@@ -97,14 +112,14 @@ export const footerGroups: { title: string; links: { label: string; href?: strin
 ];
 
 export const contact = [
-  ["Address", "[Office address]"],
-  ["Email", "[Support email]"],
-  ["Phone", "[Phone number]"],
-  ["Opening hours", "[8am to 5pm, Monday to Friday]"],
+  ["Address", company.address],
+  ["Email", company.email],
+  ["Phone", company.phone],
+  ["Office hours", company.hours],
 ] as const;
 
 export const legal = [
-  ["Regulatory information", "[Legal company name] trades as Ravenbase and is authorized by [regulator name], licence [number]. Confirm our status on the regulator’s public register."],
+  ["Regulatory information", `${company.legalName} trades as Ravenbase and is authorized by the ${company.regulator}, licence ${company.licence}. Confirm our status on the regulator’s public register.`],
   ["Our markets", "One Ravenbase account gives access to stocks, ETFs, metals, bonds, IPOs, forex and crypto. Instruments, trading conditions and account features depend on where you live and the account you hold."],
   ["Risk disclosure", "Trading carries significant risk and does not suit every investor. Prices can move sharply and you may lose some or all of the money you invest. Leverage and margin increase losses as well as profits. Consider your finances, goals, experience and tolerance for risk, trade only with money you can afford to lose, and take independent advice if you need it."],
   ["General disclaimer", "Information on this website is not investment advice, a recommendation or an offer to buy or sell. Prices and analysis can change without notice. Past performance does not indicate future results, and you are responsible for your own trading decisions."],
