@@ -6,8 +6,10 @@ import styles from "./PriceChart.module.css";
 
 const WIDTH = 1200;
 const HEIGHT = 360;
-/** The line stops short of the right edge, so the last price has room to stand out. */
+/** The line stops short of the right edge, so the last price has room to stand out. `full` runs it to the edge. */
 const REACH = 0.94;
+/** With `full`, the marker stays this many points inside the edge, so the dot and the band are never cut. */
+const INSIDE = 3;
 
 const top = (height: number) => 0.8 - height * 0.6;
 
@@ -27,21 +29,23 @@ type Props = {
   marked: number | null;
   onMark: (index: number | null) => void;
   label: string;
+  full?: boolean;
   className?: string;
 };
 
 /** A smooth price line. Moving across it marks a price with a level, a band and a dot. */
-export function PriceChart({ points, marked, onMark, label, className = "" }: Props) {
+export function PriceChart({ points, marked, onMark, label, full = false, className = "" }: Props) {
   const fill = useId();
   const last = points.length - 1;
-  const at = marked ?? last;
-  const line = curve(points.map((p, i) => [(i / last) * WIDTH * REACH, top(p.height) * HEIGHT]));
-  const left = `${(at / last) * REACH * 100}%`;
+  const reach = full ? 1 : REACH;
+  const at = Math.min(marked ?? last, full ? last - INSIDE : last);
+  const line = curve(points.map((p, i) => [(i / last) * WIDTH * reach, top(p.height) * HEIGHT]));
+  const left = `${(at / last) * reach * 100}%`;
   const level = `${top(points[at].height) * 100}%`;
 
   const track = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const share = (e.clientX - box.left) / box.width / REACH;
+    const share = (e.clientX - box.left) / box.width / reach;
     onMark(Math.max(0, Math.min(last, Math.round(share * last))));
   };
 

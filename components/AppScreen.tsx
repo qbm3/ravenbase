@@ -109,7 +109,7 @@ export function TradeScreen() {
         ${price.toFixed(2)}
         <small>+1.02 (+0.72%) today</small>
       </span>
-      <PriceChart points={nvidiaToday} marked={marked} onMark={setMarked} label="Nvidia today, sample prices" className={styles.chart} />
+      <PriceChart points={nvidiaToday} marked={marked} onMark={setMarked} label="Nvidia today, sample prices" full className={styles.chart} />
       <span className={styles.sides} aria-hidden="true">
         <b className={styles.action}>Buy</b>
         <b className={styles.field}>Sell</b>
