@@ -35,3 +35,7 @@ NEXT_PUBLIC_APP_URL=https://app.example.com
 ```
 
 The buttons then lead to `/login` and `/signup` there. Without it, they lead to the "Three steps" section.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). In the repository, **Settings > Pages > Source** must be set to **GitHub Actions**.
