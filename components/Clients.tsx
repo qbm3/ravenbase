@@ -1,9 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { clientFigures, quotes } from "@/lib/content";
+import client1 from "@/public/images/client-1.webp";
+import client2 from "@/public/images/client-2.webp";
+import client3 from "@/public/images/client-3.webp";
 import { Tabs } from "./Tabs";
 import styles from "./Clients.module.css";
+
+/** In the order of the quotes. */
+const portraits = [client1, client2, client3];
 
 /** `bare` leaves out the heading, for pages that have their own. */
 export function Clients({ bare = false }: { bare?: boolean }) {
@@ -27,8 +34,11 @@ export function Clients({ bare = false }: { bare?: boolean }) {
             <figure key={role} data-chosen={i === chosen || undefined}>
               <blockquote>{text}</blockquote>
               <figcaption>
-                <strong>{name}</strong>
-                {role}
+                <Image src={portraits[i]} alt="" width={50} height={50} />
+                <span>
+                  <strong>{name}</strong>
+                  {role}
+                </span>
               </figcaption>
             </figure>
           ))}

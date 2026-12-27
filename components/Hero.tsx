@@ -23,12 +23,15 @@ export function Hero() {
         </div>
       </div>
       <ul className={styles.trust}>
-        {trust.map(({ icon, text }) => (
-          <li key={text}>
+        {trust.map(({ icon, title, text }) => (
+          <li key={title}>
             <span className="chip">
               <Icon name={icon} size={18} />
             </span>
-            {text}
+            <div>
+              <strong>{title}</strong>
+              <small>{text}</small>
+            </div>
           </li>
         ))}
       </ul>

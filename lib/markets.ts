@@ -1,12 +1,13 @@
 // Sample prices for the market sections. The ticker at the top is live, see components/Ticker.tsx. Replace with a market data feed before launch.
 export type Quote = { symbol: string; name: string; price: number; change: number };
 
+// A new company here also needs its logo in lib/logos.ts.
 const active: Quote[] = [
   { symbol: "NVDA", name: "Nvidia", price: 141.83, change: 0.72 },
   { symbol: "ANT", name: "Anthropic", price: 157.05, change: 2.71 },
-  { symbol: "IREN", name: "IREN Limited", price: 13.74, change: 8.62 },
-  { symbol: "USAR", name: "USA Rare Earth", price: 6.1, change: 4.73 },
-  { symbol: "SNDK", name: "Sandisk", price: 87.46, change: 0.17 },
+  { symbol: "TSLA", name: "Tesla", price: 412.36, change: -0.13 },
+  { symbol: "AVGO", name: "Broadcom", price: 352.18, change: -0.32 },
+  { symbol: "NFLX", name: "Netflix", price: 96.52, change: 1.3 },
 ];
 const leaders: Quote[] = [
   { symbol: "AAPL", name: "Apple", price: 345.67, change: 0.95 },

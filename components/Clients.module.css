@@ -38,6 +38,16 @@
   text-wrap: pretty;
 }
 
+.quotes figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quotes img {
+  border-radius: 50%;
+}
+
 .quotes strong {
   display: block;
   font-weight: 400;

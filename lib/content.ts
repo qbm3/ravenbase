@@ -51,10 +51,10 @@ export const navItems: NavItem[] = [
   { label: "Support", href: "/support", icon: "chat" },
 ];
 
-export const trust: { icon: IconName; text: string }[] = [
-  { icon: "shield", text: "Protected trading environment" },
-  { icon: "globe", text: "Worldwide market access" },
-  { icon: "chat", text: "Round-the-clock customer support" },
+export const trust: { icon: IconName; title: string; text: string }[] = [
+  { icon: "shield", title: "Protected trading environment", text: "Your money is kept apart from ours." },
+  { icon: "globe", title: "Worldwide market access", text: "Follow major exchanges in four regions." },
+  { icon: "chat", title: "Round-the-clock customer support", text: "Talk to a person, day or night." },
 ];
 
 export const instruments = [
@@ -102,7 +102,7 @@ export const quotes = [
 export const steps = [
   { title: "Register", text: "Create an account and add your details." },
   { title: "Deposit", text: "Fund your wallet to activate a plan." },
-  { title: "Trade and invest", text: "Build your portfolio by trading, investing or copying." },
+  { title: "Trade and invest", text: "Trade, invest or copy an expert." },
 ];
 
 export const footerGroups: { title: string; links: { label: string; href: string }[] }[] = [

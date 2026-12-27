@@ -121,11 +121,10 @@
   background: none;
 }
 
-.movers i {
+.movers svg {
   width: 40px;
   height: 40px;
-  background: var(--blue);
-  font-style: normal;
+  background: var(--chip);
 }
 
 .movers strong,

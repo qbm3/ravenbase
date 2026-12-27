@@ -35,6 +35,35 @@ html {
   scrollbar-color: rgb(255 255 255 / 0.35) var(--ink);
 }
 
+/* The page takes the whole window: a slim marker over the page replaces the scrollbar and its column. */
+@supports (animation-timeline: scroll()) {
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scrollbar-width: none;
+    }
+
+    body::after {
+      position: fixed;
+      z-index: 60;
+      top: 0;
+      right: 2px;
+      width: 4px;
+      height: 14vh;
+      background: rgb(255 255 255 / 0.45);
+      content: "";
+      pointer-events: none;
+      animation: travel linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes travel {
+  to {
+    transform: translateY(86vh);
+  }
+}
+
 body {
   margin: 0;
   overflow-x: clip;
@@ -220,9 +249,8 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   min-height: 52px;
-  padding: 0 14px 0 24px;
+  padding: 0 24px;
   overflow: clip;
   isolation: isolate;
   background: var(--face);
@@ -265,33 +293,6 @@ img {
   transition: transform var(--turn);
 }
 
-.button-icon {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  overflow: clip;
-  background: var(--text);
-  color: var(--face);
-  transition: transform var(--turn), background-color 200ms ease, color 200ms ease;
-}
-
-.button.light .button-icon {
-  background: var(--blue);
-}
-
-.button-icon svg {
-  grid-area: 1 / 1;
-  transition: transform var(--turn);
-}
-
-/* This arrow already points the right way for when the square has turned. */
-.button-icon svg + svg {
-  transform: translateY(170%) rotate(-90deg);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .button:hover::before {
     transform: none;
@@ -299,20 +300,6 @@ img {
 
   .button:hover .button-text span {
     transform: translateY(-1.5em);
-  }
-
-  .button:hover .button-icon {
-    background: var(--white);
-    color: var(--blue);
-    transform: rotate(90deg);
-  }
-
-  .button:hover .button-icon svg {
-    transform: translateX(170%);
-  }
-
-  .button:hover .button-icon svg + svg {
-    transform: rotate(-90deg);
   }
 }
 
@@ -334,13 +321,8 @@ img {
 }
 
 @media (max-width: 420px) {
-  /* Two joined buttons need the room that the icons take. */
   .buttons .button:not(:only-child) {
     padding: 0 18px;
-  }
-
-  .buttons .button:not(:only-child) .button-icon {
-    display: none;
   }
 }
 
@@ -357,18 +339,7 @@ img {
 
   .button,
   .button::before,
-  .button-text span,
-  .button-icon,
-  .button-icon svg {
+  .button-text span {
     transition-duration: 0s;
-  }
-
-  .button:hover .button-icon,
-  .button:hover .button-icon svg:first-child {
-    transform: none;
-  }
-
-  .button:hover .button-icon svg + svg {
-    transform: translateY(170%) rotate(-90deg);
   }
 }

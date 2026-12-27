@@ -3,7 +3,7 @@ import styles from "./Rows.module.css";
 
 export type Row = { title: string; text: string; tags?: string[]; icon?: IconName };
 
-/** A list of large rows, each marked by a blue square where it begins. */
+/** A list of large rows, each with a blue square before its title. */
 export function Rows({ items }: { items: readonly Row[] }) {
   return (
     <ul className={styles.rows}>
@@ -13,7 +13,7 @@ export function Rows({ items }: { items: readonly Row[] }) {
           <div>
             <p>{text}</p>
             {tags && (
-              <ul className="tree">
+              <ul className={styles.tags}>
                 {tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}

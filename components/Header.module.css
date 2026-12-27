@@ -63,7 +63,7 @@
 
 .account .signUp {
   min-height: 42px;
-  padding: 0 8px 0 16px;
+  padding: 0 18px;
 }
 
 .group a[aria-current],
@@ -311,10 +311,6 @@
 @media (max-width: 420px) {
   .account .signUp {
     padding: 0 16px;
-  }
-
-  .signUp :global(.button-icon) {
-    display: none;
   }
 }
 

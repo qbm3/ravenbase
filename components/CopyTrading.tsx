@@ -13,25 +13,21 @@ export function CopyTrading() {
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.words}>
           <h2>Let experienced traders lead the way</h2>
-          <p>
-            Select a strategy that fits your goals and tolerance for risk. Your account then copies each trade automatically, giving you a hands-off way to invest and
-            more time for everything else.
-          </p>
-          <Button href={signUpHref} light>
-            Find a trader to copy
-          </Button>
+          <div>
+            <p>
+              Select a strategy that fits your goals and tolerance for risk. Your account then copies each trade automatically, giving you a hands-off way to invest and
+              more time for everything else.
+            </p>
+            <Button href={signUpHref} light>
+              Find a trader to copy
+            </Button>
+          </div>
         </div>
         <Image src={man} alt="A trader at a desk with several market screens" sizes="(max-width: 1000px) 95vw, 760px" className="unfold" />
-        <ul className={styles.points}>
-          <li>
-            <strong>Advanced analysis</strong>
-            Charts for every strategy
-          </li>
-          <li>
-            <strong>Expert strategies</strong>
-            Matched to your risk level
-          </li>
-        </ul>
+        <div className={styles.point}>
+          <strong>Expert strategies</strong>
+          Matched to your risk level
+        </div>
       </div>
     </section>
   );

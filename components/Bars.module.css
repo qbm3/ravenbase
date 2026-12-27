@@ -2,16 +2,22 @@
   display: flex;
   align-items: flex-end;
   height: clamp(200px, 26vw, 400px);
-}
-
-.bars {
   view-timeline: --bars block;
 }
 
 .bars i {
   position: relative;
   flex: 1;
-  background: linear-gradient(180deg, transparent, var(--blue) 45%, #5f84ff 78%, #d5deff);
+  background: linear-gradient(180deg, transparent, rgb(10 26 92 / 0.75) 18%, var(--blue) 52%, #5f84ff 80%, #d5deff);
+}
+
+/* The passing light: a second, brighter gradient that fades in and out, one column after another. */
+.bars i::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgb(31 82 255 / 0.7) 22%, #5f84ff 50%, #96b0ff 78%, #e6ebff);
+  content: "";
+  opacity: 0;
 }
 
 .bars i:not(:first-child)::before {
@@ -30,6 +36,24 @@
       animation-timeline: --bars;
       animation-range: entry 0% entry 95%;
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars i::after {
+    animation: pass 7s ease-in-out calc(var(--i) * 420ms) infinite;
+  }
+}
+
+@keyframes pass {
+  0%,
+  56%,
+  100% {
+    opacity: 0;
+  }
+
+  28% {
+    opacity: 0.6;
   }
 }
 

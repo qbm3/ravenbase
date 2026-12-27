@@ -20,6 +20,7 @@ Then open http://localhost:3000.
 | Words, plans, headlines, quotes, footer | `lib/content.ts` |
 | Symbols in the live ticker | `components/Ticker.tsx` |
 | Sample prices, movers and the index chart | `lib/markets.ts` |
+| Company logos in the live market list | `lib/logos.ts` |
 | Exchanges and their opening hours | `lib/exchanges.ts` |
 | Colors, spacing, buttons and dotted lines | `app/globals.css` |
 | Words on every other page | `lib/pages.ts` (one entry per page; a new entry is a new page) |
@@ -31,7 +32,7 @@ Then open http://localhost:3000.
 | Photos | `public/images/` |
 | Block drawings (stocks, metals, ETFs and so on) | `lib/iso.ts` |
 
-Company details, client names, client figures and the text of the inner pages are made up. The details sit together at the top of `lib/content.ts` (client names are next to their quotes). Replace them before launch, then remove `sampleNote` and the line under "Client experiences worth sharing". The ticker at the top shows live prices from TradingView. Prices in the sections below, headlines and quotes are samples.
+Company details, client names, client figures and the text of the inner pages are made up. The details sit together at the top of `lib/content.ts` (client names are next to their quotes). Replace them before launch, together with the portraits (`public/images/client-*.webp`), then remove `sampleNote` and the line under "Client experiences worth sharing". The ticker at the top shows live prices from TradingView. Prices in the sections below, headlines and quotes are samples.
 
 ## Log in and Sign up
 

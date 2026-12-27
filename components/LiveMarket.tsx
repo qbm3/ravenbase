@@ -2,6 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 import { formatChange, heat, heatStep, indexHistory, INDEX_PRICE, moverLists } from "@/lib/markets";
+import { logos } from "@/lib/logos";
 import { Tabs } from "./Tabs";
 import styles from "./LiveMarket.module.css";
 
@@ -91,7 +92,11 @@ export function LiveMarket({ bare = false }: { bare?: boolean }) {
             <ul className={`${styles.movers} number`}>
               {moverLists[list].quotes.map((q) => (
                 <li key={q.symbol}>
-                  <i aria-hidden="true" className="chip">{q.symbol[0]}</i>
+                  <svg viewBox="-9 -9 42 42" aria-hidden="true">
+                    {logos[q.symbol].map(([path, color]) => (
+                      <path key={color} d={path} fill={color} />
+                    ))}
+                  </svg>
                   <span>
                     <strong>{q.symbol}</strong>
                     <small>{q.name}</small>

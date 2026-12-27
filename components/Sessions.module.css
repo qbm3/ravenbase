@@ -10,8 +10,10 @@
   z-index: 1;
 }
 
+/* Always two lines, so on a small phone the words get smaller instead of breaking again. */
 .words h2 {
-  max-width: 9ch;
+  font-size: min(clamp(2.25rem, 5.6vw, 5.25rem), 10.4vw);
+  white-space: nowrap;
 }
 
 .intro {

@@ -8,11 +8,13 @@
   gap: 8px;
 }
 
+/* The words run beside the photo and the box under it: heading at the top, action at the bottom. */
 .words {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: space-between;
   gap: 32px;
+  grid-row: span 2;
   padding-right: 24px;
 }
 
@@ -21,6 +23,7 @@
 }
 
 .words p {
+  margin-bottom: 32px;
   max-width: 46ch;
   color: rgb(255 255 255 / 0.88);
   font-size: 1.1875rem;
@@ -33,19 +36,12 @@
   object-position: 50% 35%;
 }
 
-.points {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.points li {
+.point {
   padding: 20px;
   background: var(--ink);
 }
 
-.points strong {
+.point strong {
   display: block;
   margin-bottom: 4px;
   font-size: 1.75rem;
@@ -60,12 +56,7 @@
   }
 
   .words {
+    grid-row: auto;
     padding: 0 0 40px;
-  }
-}
-
-@media (max-width: 560px) {
-  .points {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
